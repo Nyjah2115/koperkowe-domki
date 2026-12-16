@@ -183,7 +183,35 @@
   function podsumuj() {
     const n = Math.round((stan.do - stan.od) / 864e5);
     wybor.textContent = NAZWY[stan.domek] + ": " + fmt(stan.od) + " → " + fmt(stan.do) + " · " + noceTxt(n);
+    odswiez();
   }
+  const FOTO = { 1: "001", 2: "100" };
+  const goscie = { dorosli: 2, dzieci: 0 };
+  const gosTxt = () => goscie.dorosli + (goscie.dorosli === 1 ? " dorosły" : " dorosłych") + (goscie.dzieci ? ", " + goscie.dzieci + (goscie.dzieci === 1 ? " dziecko" : " dzieci") : "");
+  const prosby = () => form ? [...form.querySelectorAll('[name=prosba]:checked')].map((x) => x.value).concat(form.zwierze && form.zwierze.checked ? ["Zwierzę"] : []) : [];
+  function odswiez() {
+    const pd = document.getElementById("podsum-dane");
+    if (!pd) return;
+    const dom = stan.domek || (kal.length === 1 ? kal[0].domek : null);
+    document.getElementById("podsum-nazwa").textContent = dom ? NAZWY[dom] : "Wybierz domek";
+    if (dom) document.getElementById("podsum-foto").src = "img/n/" + FOTO[dom] + "-m.webp";
+    const wiersze = [
+      ["Przyjazd", stan.od ? fmt(stan.od) + " " + stan.od.getFullYear() : "—"],
+      ["Wyjazd", stan.do ? fmt(stan.do) + " " + stan.do.getFullYear() : "—"],
+      ["Noce", stan.od && stan.do ? noceTxt(Math.round((stan.do - stan.od) / 864e5)) : "—"],
+      ["Goście", gosTxt()],
+    ];
+    const pr = prosby();
+    if (pr.length) wiersze.push(["Prośby", pr.join(", ")]);
+    pd.innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+  }
+  document.querySelectorAll("[data-zmien]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.zmien, min = k === "dorosli" ? 1 : 0;
+    goscie[k] = Math.max(min, Math.min(10, goscie[k] + +b.dataset.o));
+    document.getElementById(k).textContent = goscie[k];
+    odswiez();
+  }));
+  if (form) form.addEventListener("change", odswiez);
   function klik(domek, d) {
     if (stan.domek !== domek || !stan.od || stan.do || d <= stan.od) {
       Object.assign(stan, { domek, od: d, do: null });
@@ -193,10 +221,10 @@
       wybor.textContent = "W tym zakresie jest zajęty dzień. Nowy przyjazd: " + fmt(d) + ".";
     } else {
       stan.do = d; podsumuj();
-      setTimeout(() => form.imie.focus({ preventScroll: true }), 50);
-      document.getElementById("rezerwacja").scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("rezerwacja").scrollIntoView({ behavior: "smooth", block: "start" });
     }
     kal.forEach(rysuj);
+    odswiez();
   }
   kal.forEach((k) => {
     k.el.querySelectorAll("[data-krok]").forEach((b) => (b.onclick = () => {
@@ -210,6 +238,7 @@
     stan.domek = +a.dataset.wybierz; stan.od = stan.do = null;
     wybor.textContent = NAZWY[stan.domek] + ": kliknij dzień przyjazdu.";
     kal.forEach(rysuj);
+    odswiez();
   }));
 
   // filtry na stronie galerii
@@ -261,15 +290,19 @@
     document.getElementById("potw-dane").innerHTML = [
       ["Numer", nrRez], ["Domek", NAZWY[stan.domek]],
       ["Pobyt", fmt(stan.od) + " → " + fmt(stan.do) + " · " + noceTxt(n)],
-      ["Liczba osób", form.osoby.value], ["Telefon", form.tel.value],
+      ["Goście", gosTxt()], ...(prosby().length ? [["Prośby", prosby().join(", ")]] : []), ["Telefon", form.tel.value],
     ].map(([a, b]) => `<dt>${a}</dt><dd>${b.replace(/</g, "&lt;")}</dd>`).join("");
     document.getElementById("potw").hidden = false;
     document.body.style.overflow = "hidden";
     Object.assign(stan, { domek: null, od: null, do: null });
     form.reset();
+    Object.assign(goscie, { dorosli: 2, dzieci: 0 });
+    document.getElementById("dorosli").textContent = 2; document.getElementById("dzieci").textContent = 0;
     wybor.textContent = kal.length > 1 ? "Wybierz daty w kalendarzu jednego z domków." : "Wybierz daty w kalendarzu.";
     kal.forEach(rysuj);
+    odswiez();
   });
+  odswiez();
   if (document.getElementById("potw-ok")) document.getElementById("potw-ok").onclick = () => {
     document.getElementById("potw").hidden = true;
     document.body.style.overflow = "";

@@ -362,3 +362,57 @@ strong{font-weight:500;color:var(--ziel)}
 .film__przyciski{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 @media (max-width:600px){.film__przyciski{flex-direction:column;align-items:stretch}}
 .karta__przyciski{flex-wrap:wrap}
+
+/* ikony i instagram */
+.ikona{width:15px;height:15px;vertical-align:-3px;margin-right:6px}
+.insta{padding:90px 4vw;text-align:center;border-top:1px solid var(--linia)}
+.insta__gora{display:inline-flex;align-items:center;gap:16px;text-decoration:none;text-align:left;margin-bottom:34px}
+.insta__ikona .ikona{width:46px;height:46px;margin:0;color:var(--ziel)}
+.insta__gora .nadtytul{display:block;text-align:left;margin-bottom:6px}
+.insta__gora strong{font:400 30px var(--szeryf)}
+.insta__siatka{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:1240px;margin:0 auto 34px}
+.insta__siatka a{position:relative;aspect-ratio:1;overflow:hidden;color:#fff}
+.insta__siatka img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.insta__siatka .ikona{position:absolute;right:10px;top:10px;width:20px;height:20px;margin:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.insta__siatka a:hover img{transform:scale(1.05)}
+.stopka__sociale{display:flex;gap:10px;margin-top:14px}
+.stopka__sociale a{width:40px;height:40px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:grid;place-items:center}
+.stopka__sociale .ikona{margin:0;width:17px;height:17px}
+
+/* rozbudowana rezerwacja */
+.rezerwacja{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start;background:none;padding:0;scroll-margin-top:90px}
+.rez__kroki{background:var(--tlo-j);padding:32px 34px}
+.rez__krok{display:flex;align-items:center;gap:12px;font:400 22px var(--szeryf);color:var(--ziel);margin:30px 0 14px}
+.rez__krok:first-child{margin-top:0}
+.rez__krok span{width:30px;height:30px;border-radius:50%;background:var(--ziel);color:#fff;font:500 13px var(--bez);display:grid;place-items:center}
+.rezerwacja .rezerwacja__wybor{font:400 15px/1.5 var(--bez);color:var(--tekst);background:#fff;border:1px solid var(--linia);padding:14px 16px}
+.rez__goscie{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.licznik{display:grid;grid-template-columns:1fr 38px 34px 38px;align-items:center;background:#fff;border:1px solid var(--linia);padding:10px 12px}
+.licznik span{font-size:14px;color:var(--ziel);font-weight:500;line-height:1.3}
+.licznik small{display:block;font-size:11px;color:#8b918d;font-weight:300}
+.licznik button{width:34px;height:34px;border:1px solid var(--linia);border-radius:50%;font-size:17px;color:var(--ziel)}
+.licznik button:hover{border-color:var(--ziel)}
+.licznik output{text-align:center;font-size:16px;color:var(--ziel)}
+.rezerwacja label.rez__check{flex-direction:row;align-items:center;gap:10px;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ziel);cursor:pointer}
+.rez__check input{width:18px;height:18px;accent-color:var(--ziel)}
+.rez__prosby{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.rez__dane{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rez__zgoda{margin-top:18px}
+.rez__podsum{position:sticky;top:90px;border:1px solid var(--linia);background:#fff}
+.rez__podsum img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.rez__podsum-tresc{padding:22px 24px 26px}
+.rez__podsum-nazwa{font:400 26px var(--szeryf);color:var(--ziel);margin-bottom:12px}
+.rez__podsum dl{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--linia)}
+.rez__podsum dt,.rez__podsum dd{padding:9px 0;border-bottom:1px solid var(--linia);font-size:13px}
+.rez__podsum dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding-right:16px}
+.rez__podsum dd{text-align:right;color:var(--ziel);font-weight:500}
+.rez__podsum-info{font-size:12px;margin:14px 0 18px}
+.rez__podsum .przycisk{width:100%;padding:16px}
+@media (max-width:900px){
+  .insta{padding:64px 4vw}.insta__siatka{grid-template-columns:repeat(3,1fr)}.insta__gora strong{font-size:24px}
+  .rezerwacja{grid-template-columns:1fr}
+  .rez__kroki{padding:22px 16px}
+  .rez__goscie,.rez__prosby,.rez__dane{grid-template-columns:1fr}
+  .rez__podsum{position:static}
+  .pasek-gorny .ikona{display:none}
+}
