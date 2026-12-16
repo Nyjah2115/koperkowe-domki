@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=7">
+<link rel="stylesheet" href="styl.css?v=8">
 </head>
 <body>
 
@@ -167,10 +167,20 @@
     <label>Telefon<input name="tel" type="tel" required autocomplete="tel"></label>
     <label>Liczba osób<input name="osoby" type="number" min="1" max="12" value="4"></label>
     <label class="rezerwacja__szer">Wiadomość<textarea name="wiad" rows="3"></textarea></label>
-    <button class="przycisk" type="submit">Wyślij zapytanie</button>
+    <button class="przycisk" type="submit">Zarezerwuj</button>
   </form>
 </section>
 
+<div class="potw" id="potw" hidden>
+  <div class="potw__okno">
+    <svg class="potw__znak" viewBox="0 0 48 48"><use href="#emblemat"/></svg>
+    <p class="nadtytul">Rezerwacja przyjęta</p>
+    <h2 id="potw-tytul">Dziękujemy!</h2>
+    <dl class="potw__dane" id="potw-dane"></dl>
+    <p class="potw__info">Potwierdzenie i dane do wpłaty zadatku wyślemy SMS-em w ciągu kilku godzin. Termin jest już zablokowany w kalendarzu.</p>
+    <button class="przycisk" id="potw-ok" type="button">Wróć na stronę</button>
+  </div>
+</div>
 <section class="dojazd" id="dojazd">
   <div class="dojazd__lista">
     <p class="nadtytul">Lokalizacja</p>
@@ -237,6 +247,6 @@
   <button class="lupa__zamknij" id="lupa-zamknij" type="button" aria-label="Zamknij">✕</button>
 </div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

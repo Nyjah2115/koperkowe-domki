@@ -284,3 +284,17 @@ strong{font-weight:500;color:var(--ziel)}
   .przelot__zdjecia{margin-top:16px}
   .przelot__przyciski{margin-top:16px}
 }
+
+/* potwierdzenie */
+.rezerwacja__wybor.blad{color:#a33}
+.potw{position:fixed;inset:0;z-index:100;background:rgba(15,25,20,.6);display:grid;place-items:center;padding:20px}
+.potw[hidden]{display:none}
+.potw__okno{background:#fff;max-width:480px;width:100%;padding:42px 40px 36px;text-align:center;max-height:100%;overflow:auto}
+.potw__znak{width:46px;height:46px;color:var(--ziel);margin-bottom:14px}
+.potw h2{margin-bottom:22px}
+.potw__dane{display:grid;grid-template-columns:auto 1fr;text-align:left;border-top:1px solid var(--linia)}
+.potw__dane dt,.potw__dane dd{padding:10px 0;border-bottom:1px solid var(--linia);font-size:14px}
+.potw__dane dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding-right:20px}
+.potw__dane dd{color:var(--ziel);font-weight:500;text-align:right}
+.potw__info{font-size:13px;margin:20px 0 24px}
+@media (max-width:600px){.potw__okno{padding:32px 22px 26px}}

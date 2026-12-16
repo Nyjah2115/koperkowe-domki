@@ -122,7 +122,10 @@
   const dzis = new Date(); dzis.setHours(0, 0, 0, 0);
   const klucz = (d) => d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate();
 
+  const moje = JSON.parse(localStorage.getItem("kd-rezerwacje") || "[]");
+  const mojeDni = (domek, d) => moje.some((r) => r.domek === domek && klucz(d) >= r.a && klucz(d) < r.b);
   function zajete(domek, d) {
+    if (mojeDni(domek, d)) return true;
     const n = Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
     const blok = Math.floor((n + (domek === 1 ? 0 : 3)) / 4);
     const x = Math.sin(blok * (domek === 1 ? 12.9898 : 78.233)) * 43758.5453;
@@ -175,7 +178,11 @@
     } else if (!wolnyZakres(domek, stan.od, d)) {
       Object.assign(stan, { domek, od: d, do: null });
       wybor.textContent = "W tym zakresie jest zajęty dzień. Nowy przyjazd: " + fmt(d) + ".";
-    } else { stan.do = d; podsumuj(); }
+    } else {
+      stan.do = d; podsumuj();
+      setTimeout(() => form.imie.focus({ preventScroll: true }), 50);
+      document.getElementById("rezerwacja").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
     kal.forEach(rysuj);
   }
   kal.forEach((k) => {
@@ -215,9 +222,36 @@
     document.getElementById("terminy").scrollIntoView({ behavior: "smooth" });
   });
 
-  document.getElementById("rezerwacja").addEventListener("submit", (e) => {
+  const form = document.getElementById("rezerwacja");
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!stan.do) { wybor.textContent = "Najpierw wybierz daty w kalendarzu jednego z domków."; wybor.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-    e.target.querySelector("button").textContent = "Zapytanie wysłane (podgląd)";
+    if (!stan.do || !wolnyZakres(stan.domek, stan.od, stan.do)) {
+      wybor.textContent = stan.od && stan.do ? "Ten termin jest zajęty, wybierz inne dni w kalendarzu." : "Najpierw wybierz daty w kalendarzu: kliknij dzień przyjazdu i dzień wyjazdu.";
+      wybor.classList.add("blad");
+      setTimeout(() => wybor.classList.remove("blad"), 1200);
+      wybor.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    const nrRez = "KD-" + String(Date.now()).slice(-5);
+    const n = Math.round((stan.do - stan.od) / 864e5);
+    moje.push({ domek: stan.domek, a: klucz(stan.od), b: klucz(stan.do), nr: nrRez });
+    localStorage.setItem("kd-rezerwacje", JSON.stringify(moje));
+    const imie = form.imie.value.trim().split(" ")[0];
+    document.getElementById("potw-tytul").textContent = "Dziękujemy, " + imie + "!";
+    document.getElementById("potw-dane").innerHTML = [
+      ["Numer", nrRez], ["Domek", NAZWY[stan.domek]],
+      ["Pobyt", fmt(stan.od) + " → " + fmt(stan.do) + " · " + noceTxt(n)],
+      ["Liczba osób", form.osoby.value], ["Telefon", form.tel.value],
+    ].map(([a, b]) => `<dt>${a}</dt><dd>${b.replace(/</g, "&lt;")}</dd>`).join("");
+    document.getElementById("potw").hidden = false;
+    document.body.style.overflow = "hidden";
+    Object.assign(stan, { domek: null, od: null, do: null });
+    form.reset();
+    wybor.textContent = "Wybierz daty w kalendarzu jednego z domków.";
+    kal.forEach(rysuj);
   });
+  document.getElementById("potw-ok").onclick = () => {
+    document.getElementById("potw").hidden = true;
+    document.body.style.overflow = "";
+  };
 })();
