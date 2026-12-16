@@ -298,3 +298,67 @@ strong{font-weight:500;color:var(--ziel)}
 .potw__dane dd{color:var(--ziel);font-weight:500;text-align:right}
 .potw__info{font-size:13px;margin:20px 0 24px}
 @media (max-width:600px){.potw__okno{padding:32px 22px 26px}}
+
+/* podstrony */
+.menu{gap:22px}.menu a.aktywny{text-decoration:underline;text-underline-offset:5px}
+.burger{display:none}
+.hero--pod{height:72svh;min-height:480px}.hero--niski{height:52svh;min-height:380px}
+.hero--pod .hero__tresc,.hero--niski .hero__tresc{top:auto;bottom:14%}
+.hero__nad{font-size:11px!important;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px!important}
+.nadtytul--lewo{text-align:left}
+.o-domku{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:center;max-width:1180px;margin:0 auto;padding:100px 6vw}
+.o-domku h2{text-align:left;margin-bottom:18px}.o-domku p{margin-bottom:12px}
+.cechy{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;list-style:none;border-top:1px solid var(--linia);margin:22px 0 28px}
+.cechy li{padding:11px 0 11px 18px;border-bottom:1px solid var(--linia);font-size:14px;color:var(--ziel);position:relative}
+.cechy li::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-3px;border:1px solid #b5a26a;transform:rotate(45deg)}
+.o-domku__przyciski{display:flex;gap:10px;flex-wrap:wrap}.o-domku__przyciski .przycisk{padding:14px 24px}
+.o-domku__film{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
+.o-domku__film video{width:100%;height:100%;object-fit:cover}
+.o-domku__graj{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:var(--ziel);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:13px 22px;white-space:nowrap}
+.o-domku__graj::before{content:"▶";margin-right:9px;font-size:9px}
+.wnetrza{padding:90px 6vw;background:var(--tlo-j)}
+.wiersz{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:center;max-width:1180px;margin:50px auto 0}
+.wiersz img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.wiersz--odwr img{order:2}
+.wiersz h3{font-size:30px;margin-bottom:12px}.wiersz .nadtytul{text-align:left}
+.zdjecia{padding:100px 4vw}
+.siatka{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:1240px;margin:44px auto 0}
+.siatka__foto{aspect-ratio:1;overflow:hidden;cursor:zoom-in}.siatka__foto[hidden]{display:none}
+.siatka__foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.siatka__foto:hover img{transform:scale(1.05)}
+.kalendarze--jeden{grid-template-columns:minmax(0,560px);justify-content:center}
+.drugi{position:relative;height:460px;overflow:hidden;color:#fff}
+.drugi img{width:100%;height:100%;object-fit:cover}.drugi::after{content:"";position:absolute;inset:0;background:rgba(18,40,30,.5)}
+.drugi__tresc{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.drugi h2{color:#fff}
+.wkrotce{padding:90px 6vw;text-align:center}
+.liczby{display:grid;grid-template-columns:repeat(4,1fr);max-width:1080px;margin:0 auto;padding:0 6vw 90px;text-align:center}
+.liczby strong{display:block;font:400 44px var(--szeryf);color:var(--ziel)}.liczby span{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.filtry{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.filtry button{padding:11px 18px;border:1px solid var(--linia);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ziel)}
+.filtry button.aktywny{background:var(--ziel);color:#fff;border-color:var(--ziel)}
+.kontakt{display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;max-width:1180px;margin:0 auto;padding:100px 6vw 60px;align-items:center}
+.kontakt h2{text-align:left;margin-bottom:24px}
+.kontakt dl{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--linia);margin-bottom:28px}
+.kontakt dt,.kontakt dd{padding:13px 0;border-bottom:1px solid var(--linia)}
+.kontakt dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-right:30px}.kontakt dd{color:var(--ziel)}
+.kontakt__mapa{width:100%;height:440px;border:0}
+.dojazd__foto{width:100%;height:420px;object-fit:cover}
+@media (max-width:900px){
+  .burger{display:block;width:40px;height:40px;position:relative;color:inherit}
+  .burger span,.burger span::before,.burger span::after{position:absolute;left:9px;width:22px;height:1.5px;background:currentColor;content:""}
+  .burger span{top:19px}.burger span::before{left:0;top:-7px}.burger span::after{left:0;top:7px}
+  .naglowek{grid-template-columns:auto 1fr auto;gap:8px}
+  .menu.otwarte{display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:#fff;color:var(--ziel);padding:20px 6vw;gap:16px;font-size:16px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  .o-domku,.kontakt{grid-template-columns:1fr;padding:64px 6vw}
+  .wiersz{grid-template-columns:1fr;gap:18px;margin-top:36px}.wiersz--odwr img{order:0}
+  .wnetrza,.zdjecia{padding:64px 4vw}
+  .siatka{grid-template-columns:1fr 1fr}
+  .liczby{grid-template-columns:1fr 1fr;gap:28px}
+  .kontakt__mapa{height:300px}.dojazd__foto{height:260px}
+  .drugi{height:380px}
+}
+
+.film__pod{font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;margin:-14px 0 16px}
+.film__przyciski{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media (max-width:600px){.film__przyciski{flex-direction:column;align-items:stretch}}
+.karta__przyciski{flex-wrap:wrap}

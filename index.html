@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=8">
+<link rel="stylesheet" href="styl.css?v=10">
 </head>
 <body>
 
@@ -23,6 +23,7 @@
   </symbol>
 </svg>
 
+<!--MENU-->
 <div class="pasek-gorny">
   <span>Zakopane, Cyrhla 20B</span>
   <span class="pasek-gorny__prawo">
@@ -32,19 +33,22 @@
 </div>
 
 <header class="naglowek" id="naglowek">
-  <nav class="menu">
-    <a href="#domki">Domki</a>
-    <a href="#na-miejscu">Na miejscu</a>
-    <a href="#terminy">Terminy</a>
-    <a href="#dojazd">Dojazd</a>
+  <button class="burger" id="burger" type="button" aria-label="Menu"><span></span></button>
+  <nav class="menu" id="menu">
+    <a href="domek-bialy.html">Domek Biały</a>
+    <a href="domek-drewniany.html">Domek Drewniany</a>
+    <a href="na-miejscu.html">Na miejscu</a>
+    <a href="galeria.html">Galeria</a>
+    <a href="kontakt.html">Kontakt</a>
   </nav>
-  <a class="logo" href="#" aria-label="Koperkowe Domki">
+  <a class="logo" href="index.html" aria-label="Koperkowe Domki – strona główna">
     <svg><use href="#emblemat"/></svg>
     <span class="logo__nazwa">Koperkowe<br>Domki</span>
     <span class="logo__miejsce">Zakopane</span>
   </a>
   <a class="naglowek__rezerwuj" href="#terminy">Rezerwuj</a>
 </header>
+<!--/MENU-->
 
 <section class="hero">
   <img class="hero__foto" src="img/n/056.webp" alt="Koperkowe Domki zimą, dom w śniegu">
@@ -73,8 +77,12 @@
   <video class="film__tlo" src="przeloty/domek1-poziom.mp4" poster="img/n/film-klatka.jpg" autoplay muted loop playsinline></video>
   <div class="film__tresc">
     <svg class="film__znak"><use href="#emblemat"/></svg>
-    <p class="film__nazwa">Koperkowe Domki</p>
-    <button class="film__przycisk" data-przelot="domek1">Wejdź do środka</button>
+    <p class="film__nazwa">Dwa domki</p>
+    <p class="film__pod">Wejdź do środka</p>
+    <div class="film__przyciski">
+      <button class="film__przycisk" data-przelot="domek1">Domek Biały</button>
+      <button class="film__przycisk" data-przelot="domek2">Domek Drewniany</button>
+    </div>
   </div>
 </section>
 
@@ -87,13 +95,14 @@
     <article class="karta">
       <button class="karta__foto" data-galeria="1" aria-label="Zdjęcia Domku Białego">
         <img src="img/n/025.webp" alt="Salon z jadalnią w Domku Białym" loading="lazy">
-        <span class="karta__licznik">9 zdjęć</span>
+        <span class="karta__licznik">Zdjęcia</span>
       </button>
       <div class="karta__opis">
         <ul class="karta__cechy"><li>Taras i balkon</li><li>Salon z jadalnią</li><li>Poddasze</li></ul>
         <h3>Domek Biały</h3>
         <div class="karta__przyciski">
           <button class="przycisk przycisk--obrys" data-przelot="domek1">Zobacz film</button>
+          <a class="przycisk przycisk--obrys" href="domek-bialy.html">Szczegóły</a>
           <a class="przycisk" href="#terminy" data-wybierz="1">Rezerwuj</a>
         </div>
       </div>
@@ -101,13 +110,14 @@
     <article class="karta">
       <button class="karta__foto" data-galeria="2" aria-label="Zdjęcia Domku Drewnianego">
         <img src="img/n/100.webp" alt="Salon w Domku Drewnianym" loading="lazy">
-        <span class="karta__licznik">9 zdjęć</span>
+        <span class="karta__licznik">Zdjęcia</span>
       </button>
       <div class="karta__opis">
         <ul class="karta__cechy"><li>Nowy, 2026</li><li>Wnętrza z sosny</li><li>Poddasze</li></ul>
         <h3>Domek Drewniany</h3>
         <div class="karta__przyciski">
           <button class="przycisk przycisk--obrys" data-przelot="domek2">Zobacz film</button>
+          <a class="przycisk przycisk--obrys" href="domek-drewniany.html">Szczegóły</a>
           <a class="przycisk" href="#terminy" data-wybierz="2">Rezerwuj</a>
         </div>
       </div>
@@ -196,9 +206,10 @@
   <iframe class="dojazd__mapa" title="Mapa: Cyrhla 20B, Zakopane" loading="lazy" src="https://www.google.com/maps?q=Cyrhla+20B,+34-500+Zakopane&z=13&output=embed"></iframe>
 </section>
 
+<!--STOPKA-->
 <footer class="stopka">
   <div class="stopka__gora">
-    <a class="logo logo--stopka" href="#">
+    <a class="logo logo--stopka" href="index.html">
       <svg><use href="#emblemat"/></svg>
       <span class="logo__nazwa">Koperkowe<br>Domki</span>
       <span class="logo__miejsce">Zakopane</span>
@@ -210,18 +221,22 @@
       <p>Rezerwacje i taxi</p>
     </div>
     <div>
-      <p class="stopka__tytul">Na skróty</p>
-      <p><a href="#domki">Domki</a></p>
-      <p><a href="#na-miejscu">Na miejscu</a></p>
-      <p><a href="#terminy">Terminy</a></p>
+      <p class="stopka__tytul">Domki</p>
+      <p><a href="domek-bialy.html">Domek Biały</a></p>
+      <p><a href="domek-drewniany.html">Domek Drewniany</a></p>
+      <p><a href="index.html#terminy">Wolne terminy</a></p>
     </div>
     <div>
-      <p class="stopka__tytul">Obserwuj nas</p>
+      <p class="stopka__tytul">Odkryj</p>
+      <p><a href="na-miejscu.html">Na miejscu</a></p>
+      <p><a href="galeria.html">Galeria</a></p>
+      <p><a href="kontakt.html">Kontakt i dojazd</a></p>
       <p><a href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
   </div>
   <p class="stopka__uwaga">Podgląd strony przygotowany przez Dawid Webdesign. Kalendarz pokazuje przykładowe terminy; w wersji docelowej pobiera je z Roomadmin. Filmy „wejdź do środka” są wygenerowane na podstawie prawdziwych zdjęć domków. Podział zdjęć na domki i ich nazwy są robocze.</p>
 </footer>
+<!--/STOPKA-->
 
 <div class="przelot" id="przelot" hidden>
   <div class="przelot__ekran"><video id="przelot-wideo" playsinline muted preload="none"></video><div class="przelot__pokoje" id="przelot-pokoje"></div></div>
@@ -247,6 +262,6 @@
   <button class="lupa__zamknij" id="lupa-zamknij" type="button" aria-label="Zamknij">✕</button>
 </div>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

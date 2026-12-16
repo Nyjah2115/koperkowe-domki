@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domek Biały · Koperkowe Domki Zakopane</title>
+<meta name="description" content="Domek Biały w Koperkowych Domkach na Cyrhli w Zakopanem. Dom z tarasem i widokiem na Tatry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl.css?v=10">
+</head>
+<body class="podstrona">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="emblemat" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width=".8"/>
+    <path d="M10 42 L22 26 L28 33 L36 18 L54 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M33 23 l3 -5 l3 5" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="M18 48 h28" stroke="currentColor" stroke-width="1"/>
+    <path d="M32 48 v-8 M32 44 l-4 -3 M32 44 l4 -3 M32 42 l-3 -2.5 M32 42 l3 -2.5" stroke="currentColor" stroke-width=".9" fill="none"/>
+  </symbol>
+</svg>
+
+<!--MENU-->
+<div class="pasek-gorny">
+  <span>Zakopane, Cyrhla 20B</span>
+  <span class="pasek-gorny__prawo">
+    <a href="tel:+48888254223">+48 888 254 223</a>
+    <a href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener">Instagram</a>
+  </span>
+</div>
+
+<header class="naglowek" id="naglowek">
+  <button class="burger" id="burger" type="button" aria-label="Menu"><span></span></button>
+  <nav class="menu" id="menu">
+    <a href="domek-bialy.html" class="aktywny">Domek Biały</a>
+    <a href="domek-drewniany.html">Domek Drewniany</a>
+    <a href="na-miejscu.html">Na miejscu</a>
+    <a href="galeria.html">Galeria</a>
+    <a href="kontakt.html">Kontakt</a>
+  </nav>
+  <a class="logo" href="index.html" aria-label="Koperkowe Domki – strona główna">
+    <svg><use href="#emblemat"/></svg>
+    <span class="logo__nazwa">Koperkowe<br>Domki</span>
+    <span class="logo__miejsce">Zakopane</span>
+  </a>
+  <a class="naglowek__rezerwuj" href="#terminy">Rezerwuj</a>
+</header>
+<!--/MENU-->
+
+<section class="hero hero--pod">
+  <img class="hero__foto" src="img/n/001.webp" alt="" style="object-position:50% 60%">
+  <div class="hero__tresc">
+    <p class="hero__nad">Koperkowe Domki · Zakopane</p>
+    <h1>Domek Biały</h1>
+    <p>Dom z tarasem i widokiem na Tatry</p>
+  </div>
+</section>
+
+<section class="o-domku">
+  <div class="o-domku__tekst">
+    <p class="nadtytul nadtytul--lewo">Domek Biały</p>
+    <h2>Dom z tarasem i widokiem na Tatry</h2>
+    <p>Większy z naszych domków: biały, z ciemnym dachem, tarasem i balkonami z kutą balustradą. Na parterze salon z jadalnią i aneksem kuchennym, na poddaszu sypialnie pod drewnianym skosem.</p><p>Z tarasu wychodzisz prosto na podwórko, do basenu i na boisko. Zimą śnieg leży pod samymi drzwiami.</p>
+    <ul class="cechy"><li>Taras i balkony</li><li>Salon z jadalnią</li><li>Aneks kuchenny</li><li>Sypialnie na poddaszu</li><li>Parking przy domu</li><li>Wi-Fi w cenie</li></ul>
+    <div class="o-domku__przyciski">
+      <a class="przycisk" href="#terminy" data-wybierz="1">Sprawdź terminy</a>
+      <button class="przycisk przycisk--obrys" data-galeria="1">Zdjęcia (22)</button>
+    </div>
+  </div>
+  <button class="o-domku__film" data-przelot="domek1" aria-label="Spacer po domku">
+    <video src="przeloty/domek1.mp4" autoplay muted loop playsinline></video>
+    <span class="o-domku__graj">Spacer po domku</span>
+  </button>
+</section>
+
+<section class="wnetrza">
+  <p class="nadtytul">Wnętrza</p>
+  <h2>Co jest w środku</h2>
+  <div class="wiersz">
+    <img loading="lazy" src="img/n/025.webp" alt="Salon z jadalnią">
+    <div class="wiersz__tekst">
+      <p class="nadtytul">Parter</p>
+      <h3>Salon z jadalnią</h3>
+      <p>Duży stół dla całej rodziny, wygodny narożnik i telewizor. Przeszklone drzwi prowadzą prosto na taras.</p>
+    </div>
+  </div>
+  <div class="wiersz wiersz--odwr">
+    <img loading="lazy" src="img/n/005.webp" alt="Aneks kuchenny">
+    <div class="wiersz__tekst">
+      <p class="nadtytul">Parter</p>
+      <h3>Aneks kuchenny</h3>
+      <p>Kuchnia z lodówką, płytą i mikrofalą, przy samym stole. Ugotujesz tu normalny obiad, nie tylko herbatę.</p>
+    </div>
+  </div>
+  <div class="wiersz">
+    <img loading="lazy" src="img/n/041.webp" alt="Sypialnie pod skosem">
+    <div class="wiersz__tekst">
+      <p class="nadtytul">Poddasze</p>
+      <h3>Sypialnie pod skosem</h3>
+      <p>Drewniany skos, podwójne łóżka i okno z widokiem na okolicę. Ciepło i cicho, nawet gdy na dole trwa wieczór.</p>
+    </div>
+  </div>
+  <div class="wiersz wiersz--odwr">
+    <img loading="lazy" src="img/n/085.webp" alt="Taras i podwórko">
+    <div class="wiersz__tekst">
+      <p class="nadtytul">Na zewnątrz</p>
+      <h3>Taras i podwórko</h3>
+      <p>Drewniane ławy przed domem, kwiaty na balkonach i miejsce na samochód tuż obok.</p>
+    </div>
+  </div>
+</section>
+
+<section class="zdjecia">
+  <p class="nadtytul">Galeria</p>
+  <h2>Domek Biały na zdjęciach</h2>
+  <div class="siatka">
+    <button class="siatka__foto" data-galeria="1" data-nr="0"><img loading="lazy" src="img/n/025-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="1"><img loading="lazy" src="img/n/005-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="2"><img loading="lazy" src="img/n/018-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="3"><img loading="lazy" src="img/n/012-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="4"><img loading="lazy" src="img/n/041-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="5"><img loading="lazy" src="img/n/006-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="6"><img loading="lazy" src="img/n/021-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="7"><img loading="lazy" src="img/n/027-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="8"><img loading="lazy" src="img/n/087-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="9"><img loading="lazy" src="img/n/003-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="10"><img loading="lazy" src="img/n/036-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="11"><img loading="lazy" src="img/n/037-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="12"><img loading="lazy" src="img/n/014-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="13"><img loading="lazy" src="img/n/057-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="14"><img loading="lazy" src="img/n/009-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="15"><img loading="lazy" src="img/n/039-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="16"><img loading="lazy" src="img/n/063-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="17"><img loading="lazy" src="img/n/026-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="18"><img loading="lazy" src="img/n/030-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="19"><img loading="lazy" src="img/n/038-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="20"><img loading="lazy" src="img/n/007-m.webp" alt=""></button>
+    <button class="siatka__foto" data-galeria="1" data-nr="21"><img loading="lazy" src="img/n/031-m.webp" alt=""></button>
+  </div>
+</section>
+
+<section class="terminy" id="terminy">
+  <p class="nadtytul">Rezerwacja</p>
+  <h2>Wolne terminy</h2>
+  <p class="sekcja-opis">Kliknij dzień przyjazdu i dzień wyjazdu. Terminy są zsynchronizowane z Roomadmin, więc nie ma podwójnych rezerwacji.</p>
+  <div class="kalendarze kalendarze--jeden">
+    <div class="kalendarz" data-domek="1">
+      <div class="kalendarz__gora">
+        <h3>Domek Biały</h3>
+        <div class="kalendarz__nawigacja"><button type="button" data-krok="-1" aria-label="Poprzedni miesiąc">←</button><span class="kalendarz__miesiac"></span><button type="button" data-krok="1" aria-label="Następny miesiąc">→</button></div>
+      </div>
+      <div class="kalendarz__dni"></div>
+    </div>
+  </div>
+  <div class="legenda"><span class="l-wolne">wolne</span><span class="l-zajete">zajęte</span><span class="l-wybrane">Twój pobyt</span></div>
+
+  <form class="rezerwacja" id="rezerwacja">
+    <div class="rezerwacja__wybor" id="wybor">Wybierz daty w kalendarzu.</div>
+    <label>Imię i nazwisko<input name="imie" required autocomplete="name"></label>
+    <label>Telefon<input name="tel" type="tel" required autocomplete="tel"></label>
+    <label>Liczba osób<input name="osoby" type="number" min="1" max="12" value="4"></label>
+    <label class="rezerwacja__szer">Wiadomość<textarea name="wiad" rows="3"></textarea></label>
+    <button class="przycisk" type="submit">Zarezerwuj</button>
+  </form>
+</section>
+
+<section class="drugi">
+  <img loading="lazy" src="img/n/100.webp" alt="">
+  <div class="drugi__tresc">
+    <p class="nadtytul nadtytul--jasny">Zobacz też</p>
+    <h2>Domek Drewniany</h2>
+    <p>Nowy domek z wnętrzami z sosny</p>
+    <a class="przycisk przycisk--bialy" href="domek-drewniany.html">Zobacz domek</a>
+  </div>
+</section>
+
+<!--STOPKA-->
+<footer class="stopka">
+  <div class="stopka__gora">
+    <a class="logo logo--stopka" href="index.html">
+      <svg><use href="#emblemat"/></svg>
+      <span class="logo__nazwa">Koperkowe<br>Domki</span>
+      <span class="logo__miejsce">Zakopane</span>
+    </a>
+    <div>
+      <p class="stopka__tytul">Koperkowe Domki</p>
+      <p>Cyrhla 20B, 34-500 Zakopane</p>
+      <p><a href="tel:+48888254223">+48 888 254 223</a></p>
+      <p>Rezerwacje i taxi</p>
+    </div>
+    <div>
+      <p class="stopka__tytul">Domki</p>
+      <p><a href="domek-bialy.html">Domek Biały</a></p>
+      <p><a href="domek-drewniany.html">Domek Drewniany</a></p>
+      <p><a href="index.html#terminy">Wolne terminy</a></p>
+    </div>
+    <div>
+      <p class="stopka__tytul">Odkryj</p>
+      <p><a href="na-miejscu.html">Na miejscu</a></p>
+      <p><a href="galeria.html">Galeria</a></p>
+      <p><a href="kontakt.html">Kontakt i dojazd</a></p>
+      <p><a href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+  <p class="stopka__uwaga">Podgląd strony przygotowany przez Dawid Webdesign. Kalendarz pokazuje przykładowe terminy; w wersji docelowej pobiera je z Roomadmin. Filmy „wejdź do środka” są wygenerowane na podstawie prawdziwych zdjęć domków. Podział zdjęć na domki i ich nazwy są robocze.</p>
+</footer>
+<!--/STOPKA-->
+
+<div class="potw" id="potw" hidden>
+  <div class="potw__okno">
+    <svg class="potw__znak" viewBox="0 0 48 48"><use href="#emblemat"/></svg>
+    <p class="nadtytul">Rezerwacja przyjęta</p>
+    <h2 id="potw-tytul">Dziękujemy!</h2>
+    <dl class="potw__dane" id="potw-dane"></dl>
+    <p class="potw__info">Potwierdzenie i dane do wpłaty zadatku wyślemy SMS-em w ciągu kilku godzin. Termin jest już zablokowany w kalendarzu.</p>
+    <button class="przycisk" id="potw-ok" type="button">Wróć na stronę</button>
+  </div>
+</div>
+
+<div class="przelot" id="przelot" hidden>
+  <div class="przelot__ekran"><video id="przelot-wideo" playsinline muted preload="none"></video><div class="przelot__pokoje" id="przelot-pokoje"></div></div>
+  <div class="przelot__pasek">
+    <p class="przelot__nad">Spacer po domku</p>
+    <p class="przelot__nazwa" id="przelot-nazwa"></p>
+    <p class="przelot__opis" id="przelot-opis"></p>
+    <ul class="przelot__cechy" id="przelot-cechy"></ul>
+    <div class="przelot__zdjecia" id="przelot-zdjecia"></div>
+    <div class="przelot__przyciski">
+      <a class="przycisk przelot__rezerwuj" id="przelot-rezerwuj" href="#terminy">Sprawdź terminy</a>
+      <button class="przycisk przycisk--obrys przelot__wszystkie" id="przelot-wszystkie" type="button">Wszystkie zdjęcia</button>
+    </div>
+    <button class="przelot__zamknij" id="przelot-zamknij" type="button" aria-label="Zamknij"><span>Zamknij </span>✕</button>
+  </div>
+</div>
+
+<div class="lupa" id="lupa" hidden>
+  <button class="lupa__strzalka lupa__strzalka--l" id="lupa-wstecz" type="button" aria-label="Poprzednie">←</button>
+  <img id="lupa-foto" alt="">
+  <button class="lupa__strzalka lupa__strzalka--p" id="lupa-dalej" type="button" aria-label="Następne">→</button>
+  <p class="lupa__licznik" id="lupa-licznik"></p>
+  <button class="lupa__zamknij" id="lupa-zamknij" type="button" aria-label="Zamknij">✕</button>
+</div>
+
+<script src="app.js?v=10"></script>
+</body>
+</html>

@@ -1,9 +1,12 @@
 (() => {
   // nagłówek przyklejany po przewinięciu
   const nag = document.getElementById("naglowek");
-  const naScroll = () => nag.classList.toggle("przewiniety", scrollY > 140);
+  const naScroll = () => nag.classList.toggle("przewiniety", scrollY > 140 || document.body.classList.contains("podstrona-bez-hero"));
   addEventListener("scroll", naScroll, { passive: true });
   naScroll();
+
+  const burger = document.getElementById("burger");
+  if (burger) burger.onclick = () => document.getElementById("menu").classList.toggle("otwarte");
 
   // ===== PRZELOTY (pełny ekran) =====
   const PRZELOTY = {
@@ -15,6 +18,7 @@
   const nazwa = document.getElementById("przelot-nazwa");
   const pokoje = document.getElementById("przelot-pokoje");
   let biezacy = null;
+  if (okno) {
 
   function otworz(id) {
     const p = PRZELOTY[id];
@@ -35,8 +39,11 @@
       b.onclick = () => otworzGal(i);
       zd.appendChild(b);
     });
-    document.getElementById("przelot-rezerwuj").onclick = () => {
+    const rez = document.getElementById("przelot-rezerwuj");
+    rez.href = document.querySelector('.kalendarz[data-domek="' + (id === "domek2" ? 2 : 1) + '"]') ? "#terminy" : (id === "domek2" ? "domek-drewniany.html#terminy" : "domek-bialy.html#terminy");
+    rez.onclick = () => {
       zamknij();
+      if (!wybor) return;
       stan.domek = id === "domek2" ? 2 : 1; stan.od = stan.do = null;
       wybor.textContent = NAZWY[stan.domek] + ": kliknij dzień przyjazdu.";
       kal.forEach(rysuj);
@@ -77,11 +84,12 @@
     if (t) { e.preventDefault(); otworz(t.dataset.przelot); }
   });
   document.getElementById("przelot-zamknij").onclick = zamknij;
+  }
 
   // ===== GALERIE DOMKÓW =====
   const GALERIE = {
-    1: ["025", "005", "018", "012", "041", "006", "021", "027", "087"],
-    2: ["100", "113", "116", "111", "104", "101", "105", "108", "099"],
+    1: "025 005 018 012 041 006 021 027 087 003 036 037 014 057 009 039 063 026 030 038 007 031".split(" "),
+    2: "100 113 107 116 103 115 117 111 104 101 105 099 109 110 112 108 118".split(" "),
   };
   const lupa = document.getElementById("lupa");
   const lupaFoto = document.getElementById("lupa-foto");
@@ -91,8 +99,12 @@
     lupaFoto.src = "img/n/" + gal[nr] + ".webp";
     licznik.textContent = nr + 1 + " / " + gal.length;
   }
-  document.querySelectorAll("[data-galeria]").forEach((b) => b.addEventListener("click", () => {
-    gal = GALERIE[b.dataset.galeria]; nr = 0; pokaz(); lupa.hidden = false;
+  document.querySelectorAll("[data-galeria],[data-zbior]").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.zbior) {
+      const el = [...document.querySelectorAll('[data-zbior="' + b.dataset.zbior + '"]')].filter((x) => x.offsetParent);
+      gal = el.map((x) => x.dataset.foto); nr = el.indexOf(b);
+    } else { gal = GALERIE[b.dataset.galeria]; nr = +(b.dataset.nr || 0); }
+    pokaz(); lupa.hidden = false;
     document.body.style.overflow = "hidden";
   }));
   const krok = (d) => { nr = (nr + d + gal.length) % gal.length; pokaz(); };
@@ -110,7 +122,7 @@
     dotykX = null;
   });
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { if (!okno.hidden) zamknij(); if (!lupa.hidden) zamknijLupe(); }
+    if (e.key === "Escape") { if (okno && !okno.hidden) zamknij(); if (!lupa.hidden) zamknijLupe(); }
     if (!lupa.hidden && e.key === "ArrowRight") krok(1);
     if (!lupa.hidden && e.key === "ArrowLeft") krok(-1);
   });
@@ -133,6 +145,7 @@
   }
 
   const stan = { domek: null, od: null, do: null };
+  const form = document.getElementById("rezerwacja");
   const wybor = document.getElementById("wybor");
   const kal = [...document.querySelectorAll(".kalendarz")].map((el) => ({
     el, domek: +el.dataset.domek, m: new Date(dzis.getFullYear(), dzis.getMonth(), 1),
@@ -199,8 +212,15 @@
     kal.forEach(rysuj);
   }));
 
+  // filtry na stronie galerii
+  document.querySelectorAll("[data-filtr]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-filtr]").forEach((x) => x.classList.toggle("aktywny", x === b));
+    document.querySelectorAll("[data-kat]").forEach((f) => { f.hidden = b.dataset.filtr !== "wszystko" && f.dataset.kat !== b.dataset.filtr; });
+  }));
+
   // pasek dat w hero
   const szybka = document.getElementById("szybka");
+  if (szybka) {
   const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const jutro = new Date(dzis); jutro.setDate(jutro.getDate() + 1);
   szybka.od.min = iso(dzis); szybka.do.min = iso(jutro);
@@ -221,9 +241,9 @@
     kal.forEach(rysuj);
     document.getElementById("terminy").scrollIntoView({ behavior: "smooth" });
   });
+  }
 
-  const form = document.getElementById("rezerwacja");
-  form.addEventListener("submit", (e) => {
+  if (form) form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!stan.do || !wolnyZakres(stan.domek, stan.od, stan.do)) {
       wybor.textContent = stan.od && stan.do ? "Ten termin jest zajęty, wybierz inne dni w kalendarzu." : "Najpierw wybierz daty w kalendarzu: kliknij dzień przyjazdu i dzień wyjazdu.";
@@ -247,10 +267,10 @@
     document.body.style.overflow = "hidden";
     Object.assign(stan, { domek: null, od: null, do: null });
     form.reset();
-    wybor.textContent = "Wybierz daty w kalendarzu jednego z domków.";
+    wybor.textContent = kal.length > 1 ? "Wybierz daty w kalendarzu jednego z domków." : "Wybierz daty w kalendarzu.";
     kal.forEach(rysuj);
   });
-  document.getElementById("potw-ok").onclick = () => {
+  if (document.getElementById("potw-ok")) document.getElementById("potw-ok").onclick = () => {
     document.getElementById("potw").hidden = true;
     document.body.style.overflow = "";
   };
