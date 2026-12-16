@@ -1,0 +1,198 @@
+(() => {
+  // nagłówek przyklejany po przewinięciu
+  const nag = document.getElementById("naglowek");
+  const naScroll = () => nag.classList.toggle("przewiniety", scrollY > 140);
+  addEventListener("scroll", naScroll, { passive: true });
+  naScroll();
+
+  // ===== PRZELOTY (pełny ekran) =====
+  const PRZELOTY = {
+    domek1: { nazwa: "Domek Biały", plik: "przeloty/domek1", pokoje: [["Wejście", 0], ["Salon", 5], ["Poddasze", 10]] },
+    domek2: { nazwa: "Domek Drewniany", plik: "przeloty/domek2", pokoje: [["Salon", 0], ["Poddasze", 5]] },
+  };
+  const okno = document.getElementById("przelot");
+  const wideo = document.getElementById("przelot-wideo");
+  const nazwa = document.getElementById("przelot-nazwa");
+  const pokoje = document.getElementById("przelot-pokoje");
+  let biezacy = null;
+
+  function otworz(id) {
+    const p = PRZELOTY[id];
+    if (!p) return;
+    biezacy = p;
+    nazwa.textContent = p.nazwa;
+    pokoje.innerHTML = "";
+    p.pokoje.forEach(([n, t]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = n;
+      b.onclick = () => { wideo.currentTime = t; wideo.play(); };
+      pokoje.appendChild(b);
+    });
+    wideo.src = p.plik + ".mp4";
+    okno.hidden = false;
+    document.body.style.overflow = "hidden";
+    wideo.play().catch(() => {});
+  }
+  function zamknij() {
+    okno.hidden = true;
+    wideo.pause();
+    wideo.removeAttribute("src");
+    wideo.load();
+    document.body.style.overflow = "";
+  }
+  wideo.addEventListener("timeupdate", () => {
+    if (!biezacy) return;
+    let ind = 0;
+    biezacy.pokoje.forEach(([, t], i) => { if (wideo.currentTime >= t - 0.05) ind = i; });
+    [...pokoje.children].forEach((b, i) => b.classList.toggle("teraz", i === ind));
+  });
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-przelot]");
+    if (t) { e.preventDefault(); otworz(t.dataset.przelot); }
+  });
+  document.getElementById("przelot-zamknij").onclick = zamknij;
+
+  // ===== GALERIE DOMKÓW =====
+  const GALERIE = {
+    1: ["025", "005", "018", "012", "041", "006", "021", "027", "087"],
+    2: ["100", "113", "116", "111", "104", "101", "105", "108", "099"],
+  };
+  const lupa = document.getElementById("lupa");
+  const lupaFoto = document.getElementById("lupa-foto");
+  const licznik = document.getElementById("lupa-licznik");
+  let gal = null, nr = 0;
+  function pokaz() {
+    lupaFoto.src = "img/n/" + gal[nr] + ".webp";
+    licznik.textContent = nr + 1 + " / " + gal.length;
+  }
+  document.querySelectorAll("[data-galeria]").forEach((b) => b.addEventListener("click", () => {
+    gal = GALERIE[b.dataset.galeria]; nr = 0; pokaz(); lupa.hidden = false;
+    document.body.style.overflow = "hidden";
+  }));
+  const krok = (d) => { nr = (nr + d + gal.length) % gal.length; pokaz(); };
+  document.getElementById("lupa-wstecz").onclick = (e) => { e.stopPropagation(); krok(-1); };
+  document.getElementById("lupa-dalej").onclick = (e) => { e.stopPropagation(); krok(1); };
+  const zamknijLupe = () => { lupa.hidden = true; lupaFoto.removeAttribute("src"); document.body.style.overflow = ""; };
+  document.getElementById("lupa-zamknij").onclick = zamknijLupe;
+  lupa.addEventListener("click", (e) => { if (e.target === lupa) zamknijLupe(); });
+  let dotykX = null;
+  lupa.addEventListener("touchstart", (e) => { dotykX = e.touches[0].clientX; }, { passive: true });
+  lupa.addEventListener("touchend", (e) => {
+    if (dotykX === null) return;
+    const dx = e.changedTouches[0].clientX - dotykX;
+    if (Math.abs(dx) > 40) krok(dx < 0 ? 1 : -1);
+    dotykX = null;
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { if (!okno.hidden) zamknij(); if (!lupa.hidden) zamknijLupe(); }
+    if (!lupa.hidden && e.key === "ArrowRight") krok(1);
+    if (!lupa.hidden && e.key === "ArrowLeft") krok(-1);
+  });
+
+  // ===== KALENDARZE (przykładowe terminy; docelowo z Roomadmin) =====
+  const MIES = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"];
+  const MIES_D = ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"];
+  const NAZWY = { 1: "Domek Biały", 2: "Domek Drewniany" };
+  const dzis = new Date(); dzis.setHours(0, 0, 0, 0);
+  const klucz = (d) => d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate();
+
+  function zajete(domek, d) {
+    const n = Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
+    const blok = Math.floor((n + (domek === 1 ? 0 : 3)) / 4);
+    const x = Math.sin(blok * (domek === 1 ? 12.9898 : 78.233)) * 43758.5453;
+    return x - Math.floor(x) < (domek === 1 ? 0.42 : 0.35);
+  }
+
+  const stan = { domek: null, od: null, do: null };
+  const wybor = document.getElementById("wybor");
+  const kal = [...document.querySelectorAll(".kalendarz")].map((el) => ({
+    el, domek: +el.dataset.domek, m: new Date(dzis.getFullYear(), dzis.getMonth(), 1),
+  }));
+
+  function rysuj(k) {
+    k.el.querySelector(".kalendarz__miesiac").textContent = MIES[k.m.getMonth()] + " " + k.m.getFullYear();
+    const siatka = k.el.querySelector(".kalendarz__dni");
+    siatka.innerHTML = ["pn", "wt", "śr", "cz", "pt", "sb", "nd"].map((t) => `<span class="tydz">${t}</span>`).join("");
+    const pierwszy = (k.m.getDay() + 6) % 7;
+    for (let i = 0; i < pierwszy; i++) siatka.insertAdjacentHTML("beforeend", '<span class="dzien pusty"></span>');
+    const ile = new Date(k.m.getFullYear(), k.m.getMonth() + 1, 0).getDate();
+    for (let i = 1; i <= ile; i++) {
+      const d = new Date(k.m.getFullYear(), k.m.getMonth(), i);
+      const s = document.createElement("span");
+      s.textContent = i;
+      s.className = "dzien";
+      if (d < dzis) s.classList.add("minal");
+      else if (zajete(k.domek, d)) s.classList.add("zajety");
+      else { s.classList.add("wolny"); s.onclick = () => klik(k.domek, d); }
+      if (stan.domek === k.domek && stan.od) {
+        const kk = klucz(d), a = klucz(stan.od), b = stan.do ? klucz(stan.do) : a;
+        if (kk >= a && kk <= b) s.classList.add("wybrany");
+      }
+      siatka.appendChild(s);
+    }
+    k.el.classList.toggle("wybrany", stan.domek === k.domek);
+  }
+  function wolnyZakres(domek, a, b) {
+    for (let d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (zajete(domek, d)) return false;
+    return true;
+  }
+  const fmt = (d) => d.getDate() + " " + MIES_D[d.getMonth()];
+  const noceTxt = (n) => n + (n === 1 ? " noc" : n % 10 >= 2 && n % 10 <= 4 && (n < 10 || n > 20) ? " noce" : " nocy");
+  function podsumuj() {
+    const n = Math.round((stan.do - stan.od) / 864e5);
+    wybor.textContent = NAZWY[stan.domek] + ": " + fmt(stan.od) + " → " + fmt(stan.do) + " · " + noceTxt(n);
+  }
+  function klik(domek, d) {
+    if (stan.domek !== domek || !stan.od || stan.do || d <= stan.od) {
+      Object.assign(stan, { domek, od: d, do: null });
+      wybor.textContent = NAZWY[domek] + ": przyjazd " + fmt(d) + ". Teraz kliknij dzień wyjazdu.";
+    } else if (!wolnyZakres(domek, stan.od, d)) {
+      Object.assign(stan, { domek, od: d, do: null });
+      wybor.textContent = "W tym zakresie jest zajęty dzień. Nowy przyjazd: " + fmt(d) + ".";
+    } else { stan.do = d; podsumuj(); }
+    kal.forEach(rysuj);
+  }
+  kal.forEach((k) => {
+    k.el.querySelectorAll("[data-krok]").forEach((b) => (b.onclick = () => {
+      const nowy = new Date(k.m.getFullYear(), k.m.getMonth() + +b.dataset.krok, 1);
+      if (nowy < new Date(dzis.getFullYear(), dzis.getMonth(), 1)) return;
+      k.m = nowy; rysuj(k);
+    }));
+    rysuj(k);
+  });
+  document.querySelectorAll("[data-wybierz]").forEach((a) => a.addEventListener("click", () => {
+    stan.domek = +a.dataset.wybierz; stan.od = stan.do = null;
+    wybor.textContent = NAZWY[stan.domek] + ": kliknij dzień przyjazdu.";
+    kal.forEach(rysuj);
+  }));
+
+  // pasek dat w hero
+  const szybka = document.getElementById("szybka");
+  const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const jutro = new Date(dzis); jutro.setDate(jutro.getDate() + 1);
+  szybka.od.min = iso(dzis); szybka.do.min = iso(jutro);
+  szybka.od.addEventListener("change", () => {
+    const o = new Date(szybka.od.value); o.setDate(o.getDate() + 1);
+    szybka.do.min = iso(o);
+    if (!szybka.do.value || szybka.do.value <= szybka.od.value) szybka.do.value = iso(o);
+  });
+  szybka.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const domek = +szybka.domek.value;
+    const od = new Date(szybka.od.value + "T00:00"), dok = new Date(szybka.do.value + "T00:00");
+    Object.assign(stan, { domek, od, do: dok });
+    const k = kal.find((x) => x.domek === domek);
+    k.m = new Date(od.getFullYear(), od.getMonth(), 1);
+    if (wolnyZakres(domek, od, dok)) podsumuj();
+    else wybor.textContent = NAZWY[domek] + ": " + fmt(od) + " → " + fmt(dok) + " — część dni jest zajęta, wybierz inne w kalendarzu.";
+    kal.forEach(rysuj);
+    document.getElementById("terminy").scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("rezerwacja").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!stan.do) { wybor.textContent = "Najpierw wybierz daty w kalendarzu jednego z domków."; wybor.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    e.target.querySelector("button").textContent = "Zapytanie wysłane (podgląd)";
+  });
+})();

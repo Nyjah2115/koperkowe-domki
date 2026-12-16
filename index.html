@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koperkowe Domki · domki w Zakopanem z widokiem na Giewont</title>
+<meta name="description" content="Dwa domki w Zakopanem (Cyrhla 20B) z widokiem na Tatry. Podgrzewany basen latem, boisko, grill. Rezerwacja bezpośrednio, bez prowizji.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="emblemat" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width=".8"/>
+    <path d="M10 42 L22 26 L28 33 L36 18 L54 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M33 23 l3 -5 l3 5" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="M18 48 h28" stroke="currentColor" stroke-width="1"/>
+    <path d="M32 48 v-8 M32 44 l-4 -3 M32 44 l4 -3 M32 42 l-3 -2.5 M32 42 l3 -2.5" stroke="currentColor" stroke-width=".9" fill="none"/>
+  </symbol>
+</svg>
+
+<div class="pasek-gorny">
+  <span>Zakopane, Cyrhla 20B</span>
+  <span class="pasek-gorny__prawo">
+    <a href="tel:+48888254223">+48 888 254 223</a>
+    <a href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener">Instagram</a>
+  </span>
+</div>
+
+<header class="naglowek" id="naglowek">
+  <nav class="menu">
+    <a href="#domki">Domki</a>
+    <a href="#na-miejscu">Na miejscu</a>
+    <a href="#terminy">Terminy</a>
+    <a href="#dojazd">Dojazd</a>
+  </nav>
+  <a class="logo" href="#" aria-label="Koperkowe Domki">
+    <svg><use href="#emblemat"/></svg>
+    <span class="logo__nazwa">Koperkowe<br>Domki</span>
+    <span class="logo__miejsce">Zakopane</span>
+  </a>
+  <a class="naglowek__rezerwuj" href="#terminy">Rezerwuj</a>
+</header>
+
+<section class="hero">
+  <img class="hero__foto" src="img/n/056.webp" alt="Koperkowe Domki zimą, dom w śniegu">
+  <div class="hero__tresc">
+    <h1>Domki pod Giewontem</h1>
+    <p>Wypoczynek w sercu Tatr</p>
+  </div>
+  <form class="szybka" id="szybka">
+    <label><span>Przyjazd</span><input type="date" name="od" required></label>
+    <label><span>Wyjazd</span><input type="date" name="do" required></label>
+    <label><span>Domek</span>
+      <select name="domek"><option value="1">Domek Biały</option><option value="2">Domek Drewniany</option></select>
+    </label>
+    <button type="submit">Rezerwuj</button>
+  </form>
+</section>
+
+<section class="wstep">
+  <svg class="wstep__znak"><use href="#emblemat"/></svg>
+  <h2>Dwa domki z widokiem na Tatry</h2>
+  <p><strong>Koperkowe Domki</strong> to dwa domki na Cyrhli w Zakopanem, 4,9 km od granicy Tatrzańskiego Parku Narodowego. Duży Domek Biały z tarasem i balkonami oraz nowy Domek Drewniany, otwarty w sierpniu 2026.</p>
+  <p>Na miejscu <strong>podgrzewany basen</strong> latem, boisko, grill i miejsce na ognisko. Wkrótce także sauna i jacuzzi. Parking i Wi-Fi w cenie, a taxi zamówisz pod naszym numerem.</p>
+</section>
+
+<section class="film">
+  <video class="film__tlo" src="przeloty/domek1-poziom.mp4" poster="img/n/film-klatka.jpg" autoplay muted loop playsinline></video>
+  <div class="film__tresc">
+    <svg class="film__znak"><use href="#emblemat"/></svg>
+    <p class="film__nazwa">Koperkowe Domki</p>
+    <button class="film__przycisk" data-przelot="domek1">Wejdź do środka</button>
+  </div>
+</section>
+
+<section class="domki" id="domki">
+  <p class="nadtytul">Domki</p>
+  <h2>Wybierz swój domek</h2>
+  <p class="sekcja-opis">Każdy domek ma salon na parterze i sypialnie na poddaszu. Obejrzyj je od środka, zanim zarezerwujesz.</p>
+
+  <div class="karty">
+    <article class="karta">
+      <button class="karta__foto" data-galeria="1" aria-label="Zdjęcia Domku Białego">
+        <img src="img/n/025.webp" alt="Salon z jadalnią w Domku Białym" loading="lazy">
+        <span class="karta__licznik">9 zdjęć</span>
+      </button>
+      <div class="karta__opis">
+        <ul class="karta__cechy"><li>Taras i balkon</li><li>Salon z jadalnią</li><li>Poddasze</li></ul>
+        <h3>Domek Biały</h3>
+        <div class="karta__przyciski">
+          <button class="przycisk przycisk--obrys" data-przelot="domek1">Zobacz film</button>
+          <a class="przycisk" href="#terminy" data-wybierz="1">Rezerwuj</a>
+        </div>
+      </div>
+    </article>
+    <article class="karta">
+      <button class="karta__foto" data-galeria="2" aria-label="Zdjęcia Domku Drewnianego">
+        <img src="img/n/100.webp" alt="Salon w Domku Drewnianym" loading="lazy">
+        <span class="karta__licznik">9 zdjęć</span>
+      </button>
+      <div class="karta__opis">
+        <ul class="karta__cechy"><li>Nowy, 2026</li><li>Wnętrza z sosny</li><li>Poddasze</li></ul>
+        <h3>Domek Drewniany</h3>
+        <div class="karta__przyciski">
+          <button class="przycisk przycisk--obrys" data-przelot="domek2">Zobacz film</button>
+          <a class="przycisk" href="#terminy" data-wybierz="2">Rezerwuj</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="miejsce" id="na-miejscu">
+  <p class="nadtytul">Wypoczynek pod Tatrami</p>
+  <h2>Twój czas w Koperkowych</h2>
+  <p class="sekcja-opis">Latem basen i boisko, zimą śnieg pod samym domem i kuligi w okolicy. Wieczorem ognisko, a rano Giewont za oknem.</p>
+  <div class="mozaika">
+    <figure class="m-a"><img loading="lazy" src="img/n/090.webp" alt="Basen"><figcaption>Kąp się w basenie</figcaption></figure>
+    <figure class="m-b"><img loading="lazy" src="img/n/055.webp" alt="Giewont zimą"><figcaption>Patrz na Giewont</figcaption></figure>
+    <figure class="m-c"><img loading="lazy" src="img/n/023-m.webp" alt="Ognisko"><figcaption>Rozpal ognisko</figcaption></figure>
+    <figure class="m-d"><img loading="lazy" src="img/n/095-m.webp" alt="Kulig"><figcaption>Jedź na kulig</figcaption></figure>
+    <figure class="m-e"><img loading="lazy" src="img/n/040-m.webp" alt="Boisko"><figcaption>Zagraj na boisku</figcaption></figure>
+    <figure class="m-f"><img loading="lazy" src="img/n/077-m.webp" alt="Quad"><figcaption>Poznaj okolicę</figcaption></figure>
+    <figure class="m-g"><img loading="lazy" src="img/n/054.webp" alt="Domek nocą zimą"><figcaption>Wróć wieczorem</figcaption></figure>
+  </div>
+</section>
+
+<section class="baner">
+  <img loading="lazy" src="img/n/097.webp" alt="Basen latem z widokiem na Tatry">
+  <div class="baner__tresc">
+    <p class="nadtytul nadtytul--jasny">Koperkowe Domki · Zakopane</p>
+    <h2>Ferie i wakacje pod Giewontem</h2>
+    <a class="przycisk przycisk--bialy" href="#terminy">Sprawdź wolne terminy</a>
+  </div>
+</section>
+
+<section class="terminy" id="terminy">
+  <p class="nadtytul">Rezerwacja</p>
+  <h2>Wolne terminy</h2>
+  <p class="sekcja-opis">Kliknij dzień przyjazdu i wyjazdu. Terminy są zsynchronizowane z Roomadmin, więc nie ma podwójnych rezerwacji.</p>
+  <div class="kalendarze">
+    <div class="kalendarz" data-domek="1">
+      <div class="kalendarz__gora">
+        <h3>Domek Biały</h3>
+        <div class="kalendarz__nawigacja"><button type="button" data-krok="-1" aria-label="Poprzedni miesiąc">←</button><span class="kalendarz__miesiac"></span><button type="button" data-krok="1" aria-label="Następny miesiąc">→</button></div>
+      </div>
+      <div class="kalendarz__dni"></div>
+    </div>
+    <div class="kalendarz" data-domek="2">
+      <div class="kalendarz__gora">
+        <h3>Domek Drewniany</h3>
+        <div class="kalendarz__nawigacja"><button type="button" data-krok="-1" aria-label="Poprzedni miesiąc">←</button><span class="kalendarz__miesiac"></span><button type="button" data-krok="1" aria-label="Następny miesiąc">→</button></div>
+      </div>
+      <div class="kalendarz__dni"></div>
+    </div>
+  </div>
+  <div class="legenda"><span class="l-wolne">wolne</span><span class="l-zajete">zajęte</span><span class="l-wybrane">Twój pobyt</span></div>
+
+  <form class="rezerwacja" id="rezerwacja">
+    <div class="rezerwacja__wybor" id="wybor">Wybierz daty w kalendarzu jednego z domków.</div>
+    <label>Imię i nazwisko<input name="imie" required autocomplete="name"></label>
+    <label>Telefon<input name="tel" type="tel" required autocomplete="tel"></label>
+    <label>Liczba osób<input name="osoby" type="number" min="1" max="12" value="4"></label>
+    <label class="rezerwacja__szer">Wiadomość<textarea name="wiad" rows="3"></textarea></label>
+    <button class="przycisk" type="submit">Wyślij zapytanie</button>
+  </form>
+</section>
+
+<section class="dojazd" id="dojazd">
+  <div class="dojazd__lista">
+    <p class="nadtytul">Lokalizacja</p>
+    <h2>Jak do nas dojechać?</h2>
+    <ul>
+      <li><span>Kraków</span> ok. 2 h <small>/ 110 km</small></li>
+      <li><span>Katowice</span> ok. 2 h 45 min <small>/ 190 km</small></li>
+      <li><span>Warszawa</span> ok. 5 h 30 min <small>/ 410 km</small></li>
+      <li><span>Wrocław</span> ok. 4 h 30 min <small>/ 380 km</small></li>
+      <li><span>Aqua Park Zakopane</span> 6 km</li>
+    </ul>
+  </div>
+  <iframe class="dojazd__mapa" title="Mapa: Cyrhla 20B, Zakopane" loading="lazy" src="https://www.google.com/maps?q=Cyrhla+20B,+34-500+Zakopane&z=13&output=embed"></iframe>
+</section>
+
+<footer class="stopka">
+  <div class="stopka__gora">
+    <a class="logo logo--stopka" href="#">
+      <svg><use href="#emblemat"/></svg>
+      <span class="logo__nazwa">Koperkowe<br>Domki</span>
+      <span class="logo__miejsce">Zakopane</span>
+    </a>
+    <div>
+      <p class="stopka__tytul">Koperkowe Domki</p>
+      <p>Cyrhla 20B, 34-500 Zakopane</p>
+      <p><a href="tel:+48888254223">+48 888 254 223</a></p>
+      <p>Rezerwacje i taxi</p>
+    </div>
+    <div>
+      <p class="stopka__tytul">Na skróty</p>
+      <p><a href="#domki">Domki</a></p>
+      <p><a href="#na-miejscu">Na miejscu</a></p>
+      <p><a href="#terminy">Terminy</a></p>
+    </div>
+    <div>
+      <p class="stopka__tytul">Obserwuj nas</p>
+      <p><a href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+  <p class="stopka__uwaga">Podgląd strony przygotowany przez Dawid Webdesign. Kalendarz pokazuje przykładowe terminy; w wersji docelowej pobiera je z Roomadmin. Filmy „wejdź do środka” są wygenerowane na podstawie prawdziwych zdjęć domków. Podział zdjęć na domki i ich nazwy są robocze.</p>
+</footer>
+
+<div class="przelot" id="przelot" hidden>
+  <div class="przelot__ekran"><video id="przelot-wideo" playsinline muted preload="none"></video></div>
+  <div class="przelot__pasek">
+    <p class="przelot__nazwa" id="przelot-nazwa"></p>
+    <div class="przelot__pokoje" id="przelot-pokoje"></div>
+    <button class="przelot__zamknij" id="przelot-zamknij" type="button">Zamknij ✕</button>
+  </div>
+</div>
+
+<div class="lupa" id="lupa" hidden>
+  <button class="lupa__strzalka lupa__strzalka--l" id="lupa-wstecz" type="button" aria-label="Poprzednie">←</button>
+  <img id="lupa-foto" alt="">
+  <button class="lupa__strzalka lupa__strzalka--p" id="lupa-dalej" type="button" aria-label="Następne">→</button>
+  <p class="lupa__licznik" id="lupa-licznik"></p>
+  <button class="lupa__zamknij" id="lupa-zamknij" type="button" aria-label="Zamknij">✕</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
