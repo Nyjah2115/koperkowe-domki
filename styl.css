@@ -444,3 +444,51 @@ strong{font-weight:500;color:var(--ziel)}
   .naglowek__rezerwuj{padding:9px 18px;margin:0}
 }
 @media (max-width:900px){.logo__nazwa{white-space:nowrap}.naglowek.przewiniety .logo__nazwa{font-size:13px}}
+
+/* czytelniejsza rezerwacja */
+.kalendarz{padding:26px 28px}
+.kalendarz__gora h3{font-size:26px}
+.kalendarz__nawigacja{font-size:15px}
+.kalendarz__nawigacja button{width:38px;height:38px;font-size:16px}
+.kalendarz__dni{gap:4px}
+.kalendarz__dni .tydz{font-size:12px;color:#5e6662;font-weight:500;padding-bottom:6px}
+.dzien{font-size:16px;aspect-ratio:1.15}
+.dzien.wolny{background:#e4ede0;color:var(--ziel);font-weight:500}
+.dzien.wolny:hover{background:var(--ziel-j);color:#fff}
+.dzien.zajety{background:#f3f3f1;color:#a9aeab}
+.dzien.minal{color:#cdd1ce;background:#fff}
+.dzien.wybrany{background:var(--ziel);color:#fff;font-weight:600}
+.legenda{font-size:14px;gap:28px;margin-top:20px}
+.legenda span::before{width:16px;height:16px;vertical-align:-3px}
+.l-wolne::before{background:#e4ede0!important}
+.l-zajete::before{background:#f3f3f1;border:0!important}
+.rez__krok{font-size:26px;margin:36px 0 16px}
+.rez__krok span{width:34px;height:34px;font-size:15px}
+.rez__daty{display:grid;grid-template-columns:1fr 1fr .6fr;gap:8px;margin-bottom:10px}
+.rez__daty div{background:#fff;border:1px solid var(--linia);padding:12px 16px}
+.rez__daty small{display:block;font-size:12px;color:#6c736f;margin-bottom:4px}
+.rez__daty b{font:400 21px var(--szeryf);color:var(--ziel)}
+.rezerwacja .rezerwacja__wybor{font-size:14px;background:none;border:0;padding:4px 0;color:#5e6662}
+.rezerwacja label{font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--ziel);font-weight:500;gap:8px}
+.rezerwacja input,.rezerwacja textarea{font-size:16px;padding:14px 15px}
+.rezerwacja label.rez__check{font-size:15px;font-weight:400;padding:4px 0}
+.rez__check input{width:20px;height:20px}
+.licznik{padding:12px 14px}
+.licznik span{font-size:15px}.licznik small{font-size:12px}
+.licznik button{width:38px;height:38px;font-size:19px}
+.licznik output{font-size:18px;font-weight:500}
+.licznik{grid-template-columns:1fr 40px 36px 40px}
+.rez__podsum-nazwa{font-size:28px}
+.rez__podsum dt{font-size:12px;color:#5e6662}
+.rez__podsum dd{font-size:15px}
+.rez__podsum dt,.rez__podsum dd{padding:11px 0}
+.rez__podsum-info{font-size:13px}
+.rez__podsum .przycisk{font-size:13px;padding:18px}
+@media (max-width:900px){
+  .kalendarz{padding:16px 12px}
+  .kalendarz__gora h3{font-size:22px}
+  .dzien{font-size:16px;aspect-ratio:1}
+  .rez__daty{grid-template-columns:1fr 1fr}
+  .rez__daty div:last-child{grid-column:1/-1}
+  .rez__krok{font-size:23px}
+}

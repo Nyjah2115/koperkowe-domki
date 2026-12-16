@@ -203,6 +203,10 @@
     ];
     const pr = prosby();
     if (pr.length) wiersze.push(["Prośby", pr.join(", ")]);
+    const pelna = (d) => d ? fmt(d) + " " + d.getFullYear() : "—";
+    document.getElementById("d-od").textContent = stan.od ? pelna(stan.od) : "—";
+    document.getElementById("d-do").textContent = stan.do ? pelna(stan.do) : "—";
+    document.getElementById("d-n").textContent = stan.od && stan.do ? Math.round((stan.do - stan.od) / 864e5) : "—";
     pd.innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
   }
   document.querySelectorAll("[data-zmien]").forEach((b) => b.addEventListener("click", () => {

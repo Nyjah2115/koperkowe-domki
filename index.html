@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=13">
+<link rel="stylesheet" href="styl.css?v=14">
 </head>
 <body>
 
@@ -169,6 +169,11 @@
   <form class="rezerwacja" id="rezerwacja">
     <div class="rez__kroki">
       <p class="rez__krok"><span>1</span>Termin</p>
+      <div class="rez__daty">
+        <div><small>Przyjazd</small><b id="d-od">—</b></div>
+        <div><small>Wyjazd</small><b id="d-do">—</b></div>
+        <div><small>Noce</small><b id="d-n">—</b></div>
+      </div>
       <div class="rezerwacja__wybor" id="wybor">Wybierz daty w kalendarzu jednego z domków.</div>
 
       <p class="rez__krok"><span>2</span>Goście</p>
@@ -310,6 +315,6 @@
   <button class="lupa__zamknij" id="lupa-zamknij" type="button" aria-label="Zamknij">✕</button>
 </div>
 
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
