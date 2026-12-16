@@ -416,3 +416,31 @@ strong{font-weight:500;color:var(--ziel)}
   .rez__podsum{position:static}
   .pasek-gorny .ikona{display:none}
 }
+
+/* nagłówek w jednym rzędzie */
+.pasek-gorny{display:none}
+.naglowek{top:0;grid-template-columns:auto 1fr auto;gap:30px;padding:18px 2.6vw}
+.naglowek.przewiniety{padding:10px 2.6vw}
+.logo{flex-direction:row;gap:12px;text-align:left;align-items:center}
+.logo svg{width:44px;height:44px;margin:0}
+.logo__tekst{display:flex;flex-direction:column}
+.logo__nazwa{font-size:17px;letter-spacing:.14em;line-height:1.1}
+.logo__miejsce{margin-top:5px;font-size:9px;letter-spacing:.3em}
+.naglowek.przewiniety .logo svg{width:36px;height:36px}
+.naglowek.przewiniety .logo__nazwa{font-size:15px}
+.naglowek.przewiniety .logo__miejsce{display:block}
+.menu{justify-content:center;gap:30px;font-size:14px}
+.naglowek__prawo{display:flex;align-items:center;gap:8px;justify-self:end}
+.naglowek__ikona{width:42px;height:42px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;opacity:.85}
+.naglowek__ikona:hover{opacity:1}
+.naglowek__ikona .ikona{margin:0;width:17px;height:17px}
+.naglowek__rezerwuj{margin-left:6px;padding:12px 30px}
+.logo--stopka{flex-direction:column;align-items:flex-start}
+.logo--stopka .logo__tekst{margin-top:10px}
+@media (max-width:1180px){.menu{gap:18px;font-size:13px}.naglowek__ikona{display:none}}
+@media (max-width:900px){
+  .naglowek{grid-template-columns:auto 1fr auto;gap:8px;padding:10px 4vw}
+  .logo svg{width:34px;height:34px}.logo__nazwa{font-size:13px}.logo__miejsce{display:none!important}
+  .naglowek__rezerwuj{padding:9px 18px;margin:0}
+}
+@media (max-width:900px){.logo__nazwa{white-space:nowrap}.naglowek.przewiniety .logo__nazwa{font-size:13px}}

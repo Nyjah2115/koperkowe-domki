@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=11">
+<link rel="stylesheet" href="styl.css?v=13">
 </head>
 <body class="podstrona">
 
@@ -24,16 +24,12 @@
 </svg>
 
 <!--MENU-->
-<div class="pasek-gorny">
-  <span>Zakopane, Cyrhla 20B</span>
-  <span class="pasek-gorny__prawo">
-    <a href="tel:+48888254223"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>+48 888 254 223</a>
-    <a href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>@koperkowedomki</a>
-  </span>
-</div>
-
 <header class="naglowek" id="naglowek">
   <button class="burger" id="burger" type="button" aria-label="Menu"><span></span></button>
+  <a class="logo" href="index.html" aria-label="Koperkowe Domki – strona główna">
+    <svg><use href="#emblemat"/></svg>
+    <span class="logo__tekst"><span class="logo__nazwa">Koperkowe Domki</span><span class="logo__miejsce">Zakopane · Cyrhla</span></span>
+  </a>
   <nav class="menu" id="menu">
     <a href="domek-bialy.html">Domek Biały</a>
     <a href="domek-drewniany.html">Domek Drewniany</a>
@@ -41,12 +37,11 @@
     <a href="galeria.html" class="aktywny">Galeria</a>
     <a href="kontakt.html">Kontakt</a>
   </nav>
-  <a class="logo" href="index.html" aria-label="Koperkowe Domki – strona główna">
-    <svg><use href="#emblemat"/></svg>
-    <span class="logo__nazwa">Koperkowe<br>Domki</span>
-    <span class="logo__miejsce">Zakopane</span>
-  </a>
-  <a class="naglowek__rezerwuj" href="index.html#terminy">Rezerwuj</a>
+  <div class="naglowek__prawo">
+    <a class="naglowek__ikona" href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a>
+    <a class="naglowek__ikona" href="tel:+48888254223" aria-label="Zadzwoń: +48 888 254 223"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+    <a class="naglowek__rezerwuj" href="index.html#terminy">Rezerwuj</a>
+  </div>
 </header>
 <!--/MENU-->
 
@@ -223,6 +218,6 @@
   <button class="lupa__zamknij" id="lupa-zamknij" type="button" aria-label="Zamknij">✕</button>
 </div>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
