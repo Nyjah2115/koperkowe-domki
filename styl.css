@@ -492,3 +492,39 @@ strong{font-weight:500;color:var(--ziel)}
   .rez__daty div:last-child{grid-column:1/-1}
   .rez__krok{font-size:23px}
 }
+
+/* mniej ozdobników */
+.karta__cechy li::before,.cechy li::before,.przelot__cechy li::before,.dojazd li::before{display:none}
+.cechy li,.przelot__cechy li{padding-left:0}
+.karta__cechy{display:block;font-size:13px;letter-spacing:0;text-transform:none;color:#6c736f}
+.dojazd li{padding-left:0}
+.dojazd li span{text-transform:none;letter-spacing:0;font-size:15px;color:var(--tekst);display:inline-block;min-width:170px}
+.dojazd .nadtytul{display:none}
+.logo__miejsce{letter-spacing:.2em}
+.logo--stopka .logo__nazwa{font-size:20px}
+.film__tlo{opacity:.6}
+.film__nazwa{font-size:clamp(28px,3vw,42px);letter-spacing:0;text-transform:none;color:#fff;margin:0 0 26px}
+.film__przycisk::before{content:none}
+.o-domku__film img{width:100%;height:100%;object-fit:cover}
+.o-domku__graj::before{content:none}
+.wnetrza h2,.zdjecia h2{margin-bottom:10px}
+.kafle{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 28px;max-width:1180px;margin:40px auto 0}
+.kafle--3{grid-template-columns:repeat(3,1fr);margin-top:0}
+.kafel img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.kafel figcaption{padding-top:14px}
+.kafel h3{font-size:24px;margin-bottom:4px}
+.kafel p{font-size:15px}
+.wkrotce{padding:70px 6vw}
+.wkrotce h2{font-size:clamp(24px,2.4vw,32px)}
+.insta{padding:60px 6vw;display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;text-align:center}
+.insta p{font-size:16px}
+.insta__link{display:inline-flex;align-items:center;gap:4px;font:400 24px var(--szeryf);color:var(--ziel);text-decoration:none;border-bottom:1px solid var(--linia);padding-bottom:3px}
+.insta__link .ikona{width:22px;height:22px;margin-right:8px}
+.insta__link:hover{border-color:var(--ziel)}
+.potw__pod{margin:-14px 0 20px}
+.hero__tresc p{font-size:17px}
+@media (max-width:900px){
+  .kafle,.kafle--3{grid-template-columns:1fr 1fr;gap:20px 10px}
+  .kafel h3{font-size:19px}.kafel p{font-size:14px}
+  .dojazd li span{min-width:0;margin-right:8px}
+}

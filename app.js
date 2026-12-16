@@ -10,8 +10,8 @@
 
   // ===== PRZELOTY (pełny ekran) =====
   const PRZELOTY = {
-    domek1: { cechy: ["Taras i balkony", "Salon z jadalnią", "Sypialnie na poddaszu", "Basen latem", "Parking przy domu", "Wi-Fi w cenie"], opis: "Większy domek z tarasem i balkonami. Salon z jadalnią na parterze, sypialnie na poddaszu.", nazwa: "Domek Biały", plik: "przeloty/domek1", pokoje: [["Wejście", 0], ["Salon", 5], ["Poddasze", 10]] },
-    domek2: { cechy: ["Nowy, otwarty w 2026", "Wnętrza z sosny", "Sypialnie na poddaszu", "Basen latem", "Parking przy domu", "Wi-Fi w cenie"], opis: "Nowy domek z wnętrzami z sosny, otwarty w 2026. Salon na parterze, sypialnie na poddaszu.", nazwa: "Domek Drewniany", plik: "przeloty/domek2", pokoje: [["Salon", 0], ["Poddasze", 5]] },
+    domek1: { cechy: ["Taras i balkony", "Salon z jadalnią", "Sypialnie na poddaszu", "Basen latem", "Parking", "Wi-Fi"], opis: "Salon z jadalnią na parterze, sypialnie na poddaszu, taras przed domem.", nazwa: "Domek Biały", plik: "przeloty/domek1", pokoje: [["Wejście", 0], ["Salon", 5], ["Poddasze", 10]] },
+    domek2: { cechy: ["Nowy, 2026", "Wnętrza z sosny", "Sypialnie na poddaszu", "Basen latem", "Parking", "Wi-Fi"], opis: "Otwarty w sierpniu 2026. Salon na parterze, sypialnie na poddaszu.", nazwa: "Domek Drewniany", plik: "przeloty/domek2", pokoje: [["Salon", 0], ["Poddasze", 5]] },
   };
   const okno = document.getElementById("przelot");
   const wideo = document.getElementById("przelot-wideo");
