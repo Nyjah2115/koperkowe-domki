@@ -252,3 +252,11 @@ strong{font-weight:500;color:var(--ziel)}
   .przelot__zamknij{width:44px;height:44px;padding:0;border-radius:50%;font-size:14px;display:grid;place-items:center}
   .przelot__zamknij span{display:none}
 }
+
+/* pomieszczenia na dole filmu */
+.przelot .przelot__pokoje{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:row;flex-wrap:nowrap;gap:0;max-width:none;width:auto;margin:0;padding:60px 4% 22px;border:0;background:linear-gradient(transparent,rgba(0,0,0,.6));order:initial;flex-basis:auto}
+.przelot .przelot__pokoje button{flex:1;position:relative;border:0;border-top:1px solid rgba(255,255,255,.35);background:none;color:rgba(255,255,255,.7);text-align:left;padding:12px 0 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.przelot .przelot__pokoje button+button{margin-left:14px}
+.przelot .przelot__pokoje button::before{content:"";position:absolute;left:0;top:-2px;height:3px;width:calc(var(--postep,0)*100%);background:#fff;border:0;transform:none;margin:0}
+.przelot .przelot__pokoje button::after{display:none}
+.przelot .przelot__pokoje button.teraz{background:none;color:#fff;border-color:rgba(255,255,255,.35)}
