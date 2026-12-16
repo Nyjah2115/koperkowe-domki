@@ -22,6 +22,15 @@
     biezacy = p;
     nazwa.textContent = p.nazwa;
     document.getElementById("przelot-opis").textContent = p.opis;
+    const nrGal = id === "domek2" ? 2 : 1, zd = document.getElementById("przelot-zdjecia");
+    zd.innerHTML = "";
+    GALERIE[nrGal].slice(0, 6).forEach((f, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = `<img src="img/n/${f}-m.webp" alt="">`;
+      b.onclick = () => { zamknij(); gal = GALERIE[nrGal]; nr = i; pokaz(); lupa.hidden = false; document.body.style.overflow = "hidden"; };
+      zd.appendChild(b);
+    });
     document.getElementById("przelot-rezerwuj").onclick = () => {
       zamknij();
       stan.domek = id === "domek2" ? 2 : 1; stan.od = stan.do = null;
@@ -53,7 +62,11 @@
     if (!biezacy) return;
     let ind = 0;
     biezacy.pokoje.forEach(([, t], i) => { if (wideo.currentTime >= t - 0.05) ind = i; });
-    [...pokoje.children].forEach((b, i) => b.classList.toggle("teraz", i === ind));
+    [...pokoje.children].forEach((b, i) => {
+      b.classList.toggle("teraz", i === ind);
+      const od = biezacy.pokoje[i][1], dok = i + 1 < biezacy.pokoje.length ? biezacy.pokoje[i + 1][1] : wideo.duration || od + 5;
+      b.style.setProperty("--postep", i < ind ? 1 : i > ind ? 0 : Math.min(1, (wideo.currentTime - od) / (dok - od)));
+    });
   });
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-przelot]");
