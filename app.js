@@ -30,6 +30,7 @@
       pokoje.appendChild(b);
     });
     wideo.src = p.plik + ".mp4";
+    wideo.load();
     okno.hidden = false;
     document.body.style.overflow = "hidden";
     wideo.play().catch(() => {});
