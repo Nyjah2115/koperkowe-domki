@@ -7,8 +7,8 @@
 
   // ===== PRZELOTY (pełny ekran) =====
   const PRZELOTY = {
-    domek1: { opis: "Większy domek z tarasem i balkonami. Salon z jadalnią na parterze, sypialnie na poddaszu.", nazwa: "Domek Biały", plik: "przeloty/domek1", pokoje: [["Wejście", 0], ["Salon", 5], ["Poddasze", 10]] },
-    domek2: { opis: "Nowy domek z wnętrzami z sosny, otwarty w 2026. Salon na parterze, sypialnie na poddaszu.", nazwa: "Domek Drewniany", plik: "przeloty/domek2", pokoje: [["Salon", 0], ["Poddasze", 5]] },
+    domek1: { cechy: ["Taras i balkony", "Salon z jadalnią", "Sypialnie na poddaszu", "Basen latem", "Parking przy domu", "Wi-Fi w cenie"], opis: "Większy domek z tarasem i balkonami. Salon z jadalnią na parterze, sypialnie na poddaszu.", nazwa: "Domek Biały", plik: "przeloty/domek1", pokoje: [["Wejście", 0], ["Salon", 5], ["Poddasze", 10]] },
+    domek2: { cechy: ["Nowy, otwarty w 2026", "Wnętrza z sosny", "Sypialnie na poddaszu", "Basen latem", "Parking przy domu", "Wi-Fi w cenie"], opis: "Nowy domek z wnętrzami z sosny, otwarty w 2026. Salon na parterze, sypialnie na poddaszu.", nazwa: "Domek Drewniany", plik: "przeloty/domek2", pokoje: [["Salon", 0], ["Poddasze", 5]] },
   };
   const okno = document.getElementById("przelot");
   const wideo = document.getElementById("przelot-wideo");
@@ -24,11 +24,15 @@
     document.getElementById("przelot-opis").textContent = p.opis;
     const nrGal = id === "domek2" ? 2 : 1, zd = document.getElementById("przelot-zdjecia");
     zd.innerHTML = "";
+    document.getElementById("przelot-cechy").innerHTML = p.cechy.map((c) => `<li>${c}</li>`).join("");
+    const otworzGal = (i) => { zamknij(); gal = GALERIE[nrGal]; nr = i; pokaz(); lupa.hidden = false; document.body.style.overflow = "hidden"; };
+    document.getElementById("przelot-wszystkie").onclick = () => otworzGal(0);
+    document.getElementById("przelot-wszystkie").textContent = "Wszystkie zdjęcia (" + GALERIE[nrGal].length + ")";
     GALERIE[nrGal].slice(0, 6).forEach((f, i) => {
       const b = document.createElement("button");
       b.type = "button";
       b.innerHTML = `<img src="img/n/${f}-m.webp" alt="">`;
-      b.onclick = () => { zamknij(); gal = GALERIE[nrGal]; nr = i; pokaz(); lupa.hidden = false; document.body.style.overflow = "hidden"; };
+      b.onclick = () => otworzGal(i);
       zd.appendChild(b);
     });
     document.getElementById("przelot-rezerwuj").onclick = () => {
