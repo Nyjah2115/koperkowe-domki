@@ -549,3 +549,8 @@ strong{font-weight:500;color:var(--ziel)}
   .hero__foto,.hero h1,.hero__tresc p,.szybka,.film__tlo{animation:none}
   .js-anim .anim,.js-anim .anim-foto img{opacity:1;transform:none;transition:none}
 }
+
+/* bez zaznaczania */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;user-drag:none}
