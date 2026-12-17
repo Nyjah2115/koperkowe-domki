@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=26">
+<link rel="stylesheet" href="styl.css?v=28">
 </head>
-<body class="podstrona">
+<body class="podstrona podstrona-bez-hero">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="emblemat" viewBox="0 0 64 64">
@@ -77,60 +77,52 @@
 </header>
 <!--/MENU-->
 
-<section class="hero hero--niski">
-  <img class="hero__foto" src="img/n/097.webp" alt="" style="object-position:50% 55%">
-  <div class="hero__tresc">
+<section class="rez-strona">
+  <div class="rez-strona__gora">
     <h1>Rezerwacja</h1>
-    <p>Domek Biały i Domek Drewniany</p>
+    <p>Wybierz domek i termin, a my oddzwonimy z potwierdzeniem i ceną. Wolisz zadzwonić? <a href="tel:+48888254223">+48 888 254 223</a></p>
   </div>
-</section>
+  <form class="rezerwacja" id="rezerwacja">
+    <div class="rez__kroki">
+      <p class="rez__krok"><span>1</span>Domek</p>
+      <div class="rez__domki" id="rez-domki">
+        <button type="button" data-domek-rez="1"><img src="img/n/001-m.webp" alt=""><span><b>Domek Biały</b><small>Taras i balkony, salon z jadalnią</small></span></button>
+        <button type="button" data-domek-rez="2"><img src="img/n/100-m.webp" alt=""><span><b>Domek Drewniany</b><small>Nowy, wnętrza z sosny</small></span></button>
+      </div>
 
-<section class="terminy" id="terminy">
-    <h2>Wybierz domek i termin</h2>
-  <p class="sekcja-opis">Wybierz dzień przyjazdu i wyjazdu. Kalendarz jest połączony z Roomadmin.</p>
-  <div class="kalendarze kalendarze--wybor">
-  <div class="kalendarze__lewo">
-    <div class="kalendarz" data-domek="1">
+      <p class="rez__krok"><span>2</span>Termin</p>
+      <div class="rez__kal">
+        <div class="kalendarz" data-domek="1">
       <div class="kalendarz__gora">
         <h3>Domek Biały</h3>
         <div class="kalendarz__nawigacja"><button type="button" data-krok="-1" aria-label="Poprzedni miesiąc">←</button><span class="kalendarz__miesiac"></span><button type="button" data-krok="1" aria-label="Następny miesiąc">→</button></div>
       </div>
       <div class="kalendarz__dni"></div>
     </div>
-    <div class="kalendarz" data-domek="2">
+        <div class="kalendarz" data-domek="2">
       <div class="kalendarz__gora">
         <h3>Domek Drewniany</h3>
         <div class="kalendarz__nawigacja"><button type="button" data-krok="-1" aria-label="Poprzedni miesiąc">←</button><span class="kalendarz__miesiac"></span><button type="button" data-krok="1" aria-label="Następny miesiąc">→</button></div>
       </div>
       <div class="kalendarz__dni"></div>
     </div>
-  </div>
-    <div class="rez__domki" id="rez-domki">
-      <p class="rez__domki-tyt">Wybierz domek</p>
-      <button type="button" data-domek-rez="1"><img src="img/n/001-m.webp" alt=""><span><b>Domek Biały</b><small>Taras i balkony, salon z jadalnią</small></span></button>
-      <button type="button" data-domek-rez="2"><img src="img/n/100-m.webp" alt=""><span><b>Domek Drewniany</b><small>Nowy, wnętrza z sosny</small></span></button>
-    </div>
-  </div>
-  <div class="legenda"><span class="l-wolne">wolne</span><span class="l-zajete">zajęte</span><span class="l-wybrane">Twój pobyt</span></div>
-
-  <form class="rezerwacja" id="rezerwacja">
-    <div class="rez__kroki">
-      <p class="rez__krok"><span>1</span>Termin</p>
+        <div class="legenda"><span class="l-wolne">wolne</span><span class="l-zajete">zajęte</span><span class="l-wybrane">Twój pobyt</span></div>
+      </div>
       <div class="rez__daty">
         <div><small>Przyjazd</small><b id="d-od">—</b></div>
         <div><small>Wyjazd</small><b id="d-do">—</b></div>
         <div><small>Noce</small><b id="d-n">—</b></div>
       </div>
-      <div class="rezerwacja__wybor" id="wybor">Wybierz daty w kalendarzu jednego z domków.</div>
+      <div class="rezerwacja__wybor" id="wybor">Kliknij dzień przyjazdu, potem dzień wyjazdu.</div>
 
-      <p class="rez__krok"><span>2</span>Goście</p>
+      <p class="rez__krok"><span>3</span>Goście</p>
       <div class="rez__goscie">
         <div class="licznik"><span>Dorośli<small>od 18 lat</small></span><button type="button" data-zmien="dorosli" data-o="-1" aria-label="Mniej">−</button><output id="dorosli">2</output><button type="button" data-zmien="dorosli" data-o="1" aria-label="Więcej">+</button></div>
         <div class="licznik"><span>Dzieci<small>do 17 lat</small></span><button type="button" data-zmien="dzieci" data-o="-1" aria-label="Mniej">−</button><output id="dzieci">0</output><button type="button" data-zmien="dzieci" data-o="1" aria-label="Więcej">+</button></div>
       </div>
       <label class="rez__check"><input type="checkbox" name="zwierze"> Przyjadę ze zwierzęciem</label>
 
-      <p class="rez__krok"><span>3</span>Dodatkowe prośby</p>
+      <p class="rez__krok"><span>4</span>Dodatkowe prośby</p>
       <div class="rez__prosby">
         <label class="rez__check"><input type="checkbox" name="prosba" value="Taxi z dworca w Zakopanem"> Taxi z dworca w Zakopanem</label>
         <label class="rez__check"><input type="checkbox" name="prosba" value="Łóżeczko dla dziecka"> Łóżeczko dla dziecka</label>
@@ -138,7 +130,7 @@
         <label class="rez__check"><input type="checkbox" name="prosba" value="Faktura"> Potrzebuję faktury</label>
       </div>
 
-      <p class="rez__krok"><span>4</span>Twoje dane</p>
+      <p class="rez__krok"><span>5</span>Twoje dane</p>
       <div class="rez__dane">
         <label>Imię i nazwisko<input name="imie" required autocomplete="name"></label>
         <label>Telefon<input name="tel" type="tel" required autocomplete="tel"></label>
@@ -234,6 +226,6 @@
 </div>
 
 <script src="lenis.min.js"></script>
-<script src="app.js?v=26"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>

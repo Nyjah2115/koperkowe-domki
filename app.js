@@ -368,7 +368,7 @@
     form.reset();
     Object.assign(goscie, { dorosli: 2, dzieci: 0 });
     document.getElementById("dorosli").textContent = 2; document.getElementById("dzieci").textContent = 0;
-    wybor.textContent = kal.length > 1 ? "Wybierz daty w kalendarzu jednego z domków." : "Wybierz daty w kalendarzu.";
+    wybor.textContent = kal.length > 1 ? "Kliknij dzień przyjazdu, potem dzień wyjazdu." : "Wybierz daty w kalendarzu.";
     kal.forEach(rysuj);
     odswiez();
   });

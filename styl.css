@@ -678,3 +678,33 @@ html.lenis,html.lenis body{height:auto}
   .ng.przewiniety .ng__mob.otwarte{height:calc(100dvh - 60px)}
 }
 .rez-strona .terminy{padding-top:70px}
+
+/* ===== strona rezerwacji: spokojny układ ===== */
+.rez-strona{max-width:1180px;margin:0 auto;padding:150px 5vw 90px}
+.rez-strona__gora{max-width:640px;margin-bottom:44px}
+.rez-strona__gora h1{font:400 clamp(36px,4vw,52px) var(--szeryf);color:var(--ziel);margin:0 0 12px}
+.rez-strona__gora p{font-size:16px;color:#5e6662;line-height:1.6}
+.rez-strona__gora a{color:var(--ziel);white-space:nowrap}
+.rez-strona .rezerwacja{grid-template-columns:minmax(0,1fr) 340px;gap:48px}
+.rez-strona .rez__kroki{background:none;padding:0}
+.rez-strona .rez__krok{margin-top:44px}
+.rez-strona .rez__krok:first-child{margin-top:0}
+.rez-strona .rez__domki{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rez-strona .rez__domki button{grid-template-columns:96px 1fr;gap:14px}
+.rez-strona .rez__domki img{height:76px}
+.rez-strona .rez__domki b{font-size:19px;margin-bottom:2px}
+.rez-strona .rez__domki small{font-size:12px}
+.rez-strona .rez__kal .kalendarz{border:1px solid var(--linia);padding:22px 24px}
+.rez-strona .rez__kal .kalendarz[hidden]{display:none}
+.rez-strona .rez__kal .kalendarz__gora h3{display:none}
+.rez-strona .rez__kal .kalendarz__gora{justify-content:center}
+.rez-strona .rez__kal .legenda{justify-content:flex-start;margin:12px 0 18px;font-size:13px}
+.rez-strona .rez__podsum{position:sticky;top:100px}
+.rez-strona #podsum-foto{height:150px;aspect-ratio:auto}
+@media (max-width:900px){
+  .rez-strona{padding:110px 4vw 60px}
+  .rez-strona .rezerwacja{grid-template-columns:1fr;gap:30px}
+  .rez-strona .rez__domki{grid-template-columns:1fr}
+  .rez-strona .rez__kal .kalendarz{padding:14px 10px}
+  .rez-strona .rez__podsum{position:static}
+}
