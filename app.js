@@ -251,7 +251,8 @@
     if (kal.length < 2) rezDomki.remove();
     else {
       const przyciski = rezDomki.querySelectorAll("[data-domek-rez]");
-      const zaznacz = () => przyciski.forEach((b) => b.classList.toggle("aktywny", +b.dataset.domekRez === stan.domek));
+      const zaznacz = () => { przyciski.forEach((b) => b.classList.toggle("aktywny", +b.dataset.domekRez === stan.domek)); kal.forEach((k) => (k.el.hidden = k.domek !== stan.domek)); };
+      if (!stan.domek) stan.domek = 1;
       przyciski.forEach((b) => b.addEventListener("click", () => {
         const d = +b.dataset.domekRez;
         if (stan.domek === d) return;

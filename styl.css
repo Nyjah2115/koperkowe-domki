@@ -571,11 +571,22 @@ img{-webkit-user-drag:none;user-drag:none}
   .film__pol{height:62vh;min-height:380px}
 }
 
-/* wybór domku w formularzu */
-.rez__domki{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.rez__domki button{display:flex;align-items:center;gap:14px;padding:10px;background:#fff;border:1px solid var(--linia);font:400 18px var(--szeryf);color:var(--ziel);cursor:pointer;text-align:left;white-space:nowrap;transition:border-color .2s,box-shadow .2s}
-.rez__domki img{width:74px;height:56px;object-fit:cover;flex:none}
+/* wybór domku obok kalendarza */
+.kalendarze--wybor{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.kalendarze__lewo .kalendarz[hidden]{display:none}
+.rez__domki{display:flex;flex-direction:column;gap:14px}
+.rez__domki-tyt{font:400 22px var(--szeryf);color:var(--ziel);margin:0 0 4px}
+.rez__domki button{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:18px;padding:0;background:#fff;border:1px solid var(--linia);color:var(--ziel);cursor:pointer;text-align:left;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.rez__domki img{width:100%;height:130px;object-fit:cover;display:block}
+.rez__domki b{display:block;font:400 22px var(--szeryf);margin-bottom:6px}
+.rez__domki small{font-size:13px;color:#6c736f}
 .rez__domki button:hover{border-color:var(--ziel)}
-.rez__domki button.aktywny{border-color:var(--ziel);box-shadow:inset 0 0 0 1px var(--ziel)}
-.rez__domki button.aktywny span::after{content:" ✓";font-size:16px}
-@media (max-width:600px){.rez__domki{grid-template-columns:1fr}.rez__domki button{font-size:18px}}
+.rez__domki button.aktywny{border-color:var(--ziel);box-shadow:inset 0 0 0 2px var(--ziel);background:#f4f7f3}
+.rez__domki button.aktywny b::after{content:" ✓";font-size:18px}
+@media (max-width:900px){
+  .kalendarze--wybor{grid-template-columns:1fr}
+  .rez__domki{order:-1}
+  .rez__domki button{grid-template-columns:110px 1fr;gap:14px}
+  .rez__domki img{height:84px}
+  .rez__domki b{font-size:19px}
+}

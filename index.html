@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=20">
+<link rel="stylesheet" href="styl.css?v=21">
 </head>
 <body>
 
@@ -140,7 +140,8 @@
 <section class="terminy" id="terminy">
     <h2>Wolne terminy</h2>
   <p class="sekcja-opis">Wybierz dzień przyjazdu i wyjazdu. Kalendarz jest połączony z Roomadmin.</p>
-  <div class="kalendarze">
+  <div class="kalendarze kalendarze--wybor">
+  <div class="kalendarze__lewo">
     <div class="kalendarz" data-domek="1">
       <div class="kalendarz__gora">
         <h3>Domek Biały</h3>
@@ -156,15 +157,17 @@
       <div class="kalendarz__dni"></div>
     </div>
   </div>
+    <div class="rez__domki" id="rez-domki">
+      <p class="rez__domki-tyt">Wybierz domek</p>
+      <button type="button" data-domek-rez="1"><img src="img/n/001-m.webp" alt=""><span><b>Domek Biały</b><small>Taras i balkony, salon z jadalnią</small></span></button>
+      <button type="button" data-domek-rez="2"><img src="img/n/100-m.webp" alt=""><span><b>Domek Drewniany</b><small>Nowy, wnętrza z sosny</small></span></button>
+    </div>
+  </div>
   <div class="legenda"><span class="l-wolne">wolne</span><span class="l-zajete">zajęte</span><span class="l-wybrane">Twój pobyt</span></div>
 
   <form class="rezerwacja" id="rezerwacja">
     <div class="rez__kroki">
-      <p class="rez__krok"><span>1</span>Domek i termin</p>
-      <div class="rez__domki" id="rez-domki">
-        <button type="button" data-domek-rez="1"><img src="img/n/001-m.webp" alt=""><span>Domek Biały</span></button>
-        <button type="button" data-domek-rez="2"><img src="img/n/100-m.webp" alt=""><span>Domek Drewniany</span></button>
-      </div>
+      <p class="rez__krok"><span>1</span>Termin</p>
       <div class="rez__daty">
         <div><small>Przyjazd</small><b id="d-od">—</b></div>
         <div><small>Wyjazd</small><b id="d-do">—</b></div>
@@ -295,6 +298,6 @@
   <button class="lupa__zamknij" id="lupa-zamknij" type="button" aria-label="Zamknij">✕</button>
 </div>
 
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
