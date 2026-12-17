@@ -189,7 +189,7 @@
   const goscie = { dorosli: 2, dzieci: 0 };
   const gosTxt = () => goscie.dorosli + (goscie.dorosli === 1 ? " dorosły" : " dorosłych") + (goscie.dzieci ? ", " + goscie.dzieci + (goscie.dzieci === 1 ? " dziecko" : " dzieci") : "");
   const prosby = () => form ? [...form.querySelectorAll('[name=prosba]:checked')].map((x) => x.value).concat(form.zwierze && form.zwierze.checked ? ["Zwierzę"] : []) : [];
-  function odswiez() {
+  let odswiez = function () {
     const pd = document.getElementById("podsum-dane");
     if (!pd) return;
     const dom = stan.domek || (kal.length === 1 ? kal[0].domek : null);
@@ -244,6 +244,28 @@
     kal.forEach(rysuj);
     odswiez();
   }));
+
+  // wybór domku w formularzu
+  const rezDomki = document.getElementById("rez-domki");
+  if (rezDomki) {
+    if (kal.length < 2) rezDomki.remove();
+    else {
+      const przyciski = rezDomki.querySelectorAll("[data-domek-rez]");
+      const zaznacz = () => przyciski.forEach((b) => b.classList.toggle("aktywny", +b.dataset.domekRez === stan.domek));
+      przyciski.forEach((b) => b.addEventListener("click", () => {
+        const d = +b.dataset.domekRez;
+        if (stan.domek === d) return;
+        stan.domek = d;
+        if (stan.od && stan.do && wolnyZakres(d, stan.od, stan.do)) podsumuj();
+        else if (stan.od && stan.do) { stan.od = stan.do = null; wybor.textContent = NAZWY[d] + ": te dni są zajęte, wybierz inne w kalendarzu."; }
+        else { stan.od = stan.do = null; wybor.textContent = NAZWY[d] + ": kliknij dzień przyjazdu w kalendarzu."; }
+        kal.forEach(rysuj); odswiez();
+      }));
+      const stary = odswiez;
+      odswiez = function () { stary(); zaznacz(); };
+      zaznacz();
+    }
+  }
 
   // filtry na stronie galerii
   document.querySelectorAll("[data-filtr]").forEach((b) => b.addEventListener("click", () => {
