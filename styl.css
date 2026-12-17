@@ -590,3 +590,13 @@ img{-webkit-user-drag:none;user-drag:none}
   .rez__domki img{height:84px}
   .rez__domki b{font-size:19px}
 }
+
+/* płynne przewijanie (Lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.hero__foto,.baner>img,.film__pol img,.kafel img,.mozaika img,.karta__foto img,.drugi>img,.dojazd__foto,.o-domku__film img{transform-origin:50% 50%}
+.dojazd__foto{overflow:hidden}
+.baner,.mozaika figure,.karta__foto,.drugi,.o-domku__film,.film__pol,.kafel{overflow:hidden}
+.kafel figcaption{position:relative;background:inherit}

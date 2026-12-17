@@ -1,4 +1,40 @@
 (() => {
+  // płynne przewijanie jak na blackberryfarm.com
+  const spokojnie = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lenis = window.Lenis && !spokojnie ? new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, anchors: { offset: -80 } }) : null;
+  const przewin = (el, off) => {
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el, { offset: off, duration: 1.4 });
+    else el.scrollIntoView({ behavior: "smooth", block: off < -200 ? "center" : "start" });
+  };
+  // parallax: zdjęcia przesuwają się wolniej niż strona
+  const parallax = spokojnie ? [] : [...document.querySelectorAll(".hero__foto, .baner > img, .film__pol img, .kafel img, .mozaika img, .karta__foto img, .drugi > img, .o-domku__film img")]
+    .map((img) => ({ img, box: img.parentElement, sila: img.matches(".hero__foto") ? 0.35 : img.matches(".baner > img, .drugi > img") ? 0.25 : 0.12 }));
+  parallax.forEach((p) => { p.img.style.scale = p.img.matches(".hero__foto") ? "1" : "1.18"; p.img.style.willChange = "translate"; });
+  function rysujParallax() {
+    const h = innerHeight;
+    for (const p of parallax) {
+      const r = p.box.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > h + 100) continue;
+      const y = p.img.matches(".hero__foto") ? -r.top * p.sila : ((r.top + r.height / 2) - h / 2) * -p.sila;
+      p.img.style.translate = "0 " + y.toFixed(1) + "px";
+    }
+  }
+  if (lenis) {
+    const klatka = (t) => { lenis.raf(t); requestAnimationFrame(klatka); };
+    requestAnimationFrame(klatka);
+    lenis.on("scroll", rysujParallax);
+    // okna (film, lupa, potwierdzenie) zatrzymują przewijanie strony
+    const okna = ["przelot", "lupa", "potw"].map((id) => document.getElementById(id)).filter(Boolean);
+    okna.forEach((o) => o.setAttribute("data-lenis-prevent", ""));
+    const sprawdz = () => (okna.some((o) => !o.hidden) ? lenis.stop() : lenis.start());
+    new MutationObserver(sprawdz).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    document.getElementById("menu")?.setAttribute("data-lenis-prevent", "");
+  }
+  addEventListener("scroll", rysujParallax, { passive: true });
+  addEventListener("resize", rysujParallax);
+  rysujParallax();
+
   // nagłówek przyklejany po przewinięciu
   const nag = document.getElementById("naglowek");
   const naScroll = () => nag.classList.toggle("przewiniety", scrollY > 140 || document.body.classList.contains("podstrona-bez-hero"));
@@ -225,7 +261,7 @@
       wybor.textContent = "W tym zakresie jest zajęty dzień. Nowy przyjazd: " + fmt(d) + ".";
     } else {
       stan.do = d; podsumuj();
-      document.getElementById("rezerwacja").scrollIntoView({ behavior: "smooth", block: "start" });
+      przewin(document.getElementById("rezerwacja"), -90);
     }
     kal.forEach(rysuj);
     odswiez();
@@ -295,7 +331,7 @@
     if (wolnyZakres(domek, od, dok)) podsumuj();
     else wybor.textContent = NAZWY[domek] + ": " + fmt(od) + " → " + fmt(dok) + " — część dni jest zajęta, wybierz inne w kalendarzu.";
     kal.forEach(rysuj);
-    document.getElementById("terminy").scrollIntoView({ behavior: "smooth" });
+    przewin(document.getElementById("terminy"), 0);
   });
   }
 
@@ -305,7 +341,7 @@
       wybor.textContent = stan.od && stan.do ? "Ten termin jest zajęty, wybierz inne dni w kalendarzu." : "Najpierw wybierz daty w kalendarzu: kliknij dzień przyjazdu i dzień wyjazdu.";
       wybor.classList.add("blad");
       setTimeout(() => wybor.classList.remove("blad"), 1200);
-      wybor.scrollIntoView({ behavior: "smooth", block: "center" });
+      przewin(wybor, -innerHeight / 2);
       return;
     }
     const nrRez = "KD-" + String(Date.now()).slice(-5);
