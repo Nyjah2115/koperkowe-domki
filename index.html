@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=17">
+<link rel="stylesheet" href="styl.css?v=18">
 </head>
 <body>
 
@@ -66,15 +66,15 @@
   <p>Latem podgrzewany basen. Do tego boisko, grill i miejsce na ognisko. Sauna i jacuzzi wkrótce. Parking i Wi-Fi w cenie, taxi zamówisz pod naszym numerem.</p>
 </section>
 
-<section class="film">
-  <img class="film__tlo" src="img/n/062.webp" alt="Domek Biały latem">
-  <div class="film__tresc">
-    <h2 class="film__nazwa">Zobacz domki od środka</h2>
-    <div class="film__przyciski">
-      <button class="film__przycisk" data-przelot="domek1">Film: Domek Biały</button>
-      <button class="film__przycisk" data-przelot="domek2">Film: Domek Drewniany</button>
-    </div>
-  </div>
+<section class="film film--dwa">
+  <button class="film__pol" data-przelot="domek1">
+    <img src="img/n/062.webp" alt="Domek Biały">
+    <span class="film__opis"><span class="film__nazwa">Domek Biały</span><span class="film__graj">Zobacz film</span></span>
+  </button>
+  <button class="film__pol" data-przelot="domek2">
+    <img src="img/n/113.webp" alt="Domek Drewniany">
+    <span class="film__opis"><span class="film__nazwa">Domek Drewniany</span><span class="film__graj">Zobacz film</span></span>
+  </button>
 </section>
 
 <section class="domki" id="domki">
@@ -291,6 +291,6 @@
   <button class="lupa__zamknij" id="lupa-zamknij" type="button" aria-label="Zamknij">✕</button>
 </div>
 
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

@@ -554,3 +554,18 @@ strong{font-weight:500;color:var(--ziel)}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none;user-drag:none}
+
+/* film: dwa domki obok siebie */
+.film--dwa{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:auto;min-height:0;padding:0;background:#fff}
+.film__pol{position:relative;display:block;height:82vh;min-height:460px;overflow:hidden;cursor:pointer;color:#fff;padding:0;border:0;background:#000}
+.film__pol img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.film__pol::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.05) 55%);transition:background .4s}
+.film__pol:hover img{transform:scale(1.05)}
+.film__opis{position:absolute;z-index:2;left:0;right:0;bottom:9%;display:flex;flex-direction:column;align-items:center;gap:18px}
+.film--dwa .film__nazwa{font:400 clamp(30px,3.2vw,46px) var(--szeryf);color:#fff;margin:0;letter-spacing:0;text-transform:none}
+.film__graj{font:500 12px var(--bez);letter-spacing:.16em;text-transform:uppercase;padding:14px 30px;border:1px solid #fff;transition:background .2s,color .2s}
+.film__pol:hover .film__graj{background:#fff;color:var(--ziel)}
+@media (max-width:760px){
+  .film--dwa{grid-template-columns:1fr}
+  .film__pol{height:62vh;min-height:380px}
+}
