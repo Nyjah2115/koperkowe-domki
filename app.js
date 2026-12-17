@@ -37,12 +37,17 @@
 
   // nagłówek przyklejany po przewinięciu
   const nag = document.getElementById("naglowek");
-  const naScroll = () => nag.classList.toggle("przewiniety", scrollY > 140 || document.body.classList.contains("podstrona-bez-hero"));
+  const naScroll = () => nag.classList.toggle("przewiniety", scrollY > 60 || document.body.classList.contains("podstrona-bez-hero"));
   addEventListener("scroll", naScroll, { passive: true });
   naScroll();
 
   const burger = document.getElementById("burger");
-  if (burger) burger.onclick = () => document.getElementById("menu").classList.toggle("otwarte");
+  if (burger) burger.onclick = () => { const m = document.getElementById("menu"); m.classList.toggle("otwarte"); nag.classList.toggle("menu-otwarte", m.classList.contains("otwarte")); };
+  // rozwijane „Domki” (klik dla dotyku)
+  document.querySelectorAll(".ng__rozwin > button").forEach((b) => b.addEventListener("click", () => {
+    const o = b.parentElement.classList.toggle("otwarte"); b.setAttribute("aria-expanded", o);
+  }));
+  document.addEventListener("click", (e) => { if (!e.target.closest(".ng__rozwin")) document.querySelectorAll(".ng__rozwin.otwarte").forEach((r) => r.classList.remove("otwarte")); });
 
   // ===== PRZELOTY (pełny ekran) =====
   const PRZELOTY = {
@@ -287,7 +292,9 @@
     if (kal.length < 2) rezDomki.remove();
     else {
       const przyciski = rezDomki.querySelectorAll("[data-domek-rez]");
-      const zaznacz = () => { przyciski.forEach((b) => b.classList.toggle("aktywny", +b.dataset.domekRez === stan.domek)); kal.forEach((k) => (k.el.hidden = k.domek !== stan.domek)); };
+      const zaznacz = () => { if (!stan.domek) stan.domek = 1; przyciski.forEach((b) => b.classList.toggle("aktywny", +b.dataset.domekRez === stan.domek)); kal.forEach((k) => (k.el.hidden = k.domek !== stan.domek)); };
+      const zAdresu = +new URLSearchParams(location.search).get("domek");
+      if (zAdresu === 1 || zAdresu === 2) stan.domek = zAdresu;
       if (!stan.domek) stan.domek = 1;
       przyciski.forEach((b) => b.addEventListener("click", () => {
         const d = +b.dataset.domekRez;
@@ -299,7 +306,7 @@
         kal.forEach(rysuj); odswiez();
       }));
       const stary = odswiez;
-      odswiez = function () { stary(); zaznacz(); };
+      odswiez = function () { if (!stan.domek) stan.domek = 1; stary(); zaznacz(); };
       zaznacz();
     }
   }

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezerwacja · Koperkowe Domki Zakopane</title>
+<meta name="description" content="Sprawdź wolne terminy i zarezerwuj Domek Biały albo Domek Drewniany na Cyrhli w Zakopanem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl.css?v=26">
+</head>
+<body class="podstrona">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="emblemat" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width=".8"/>
+    <path d="M10 42 L22 26 L28 33 L36 18 L54 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M33 23 l3 -5 l3 5" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="M18 48 h28" stroke="currentColor" stroke-width="1"/>
+    <path d="M32 48 v-8 M32 44 l-4 -3 M32 44 l4 -3 M32 42 l-3 -2.5 M32 42 l3 -2.5" stroke="currentColor" stroke-width=".9" fill="none"/>
+  </symbol>
+</svg>
+
+<!--MENU-->
+<header class="ng" id="naglowek">
+  <div class="ng__pasek">
+    <div class="ng__pasek-l">
+      <span>Cyrhla 20B, Zakopane</span>
+      <a href="tel:+48888254223">Rezerwacje i taxi: +48 888 254 223</a>
+    </div>
+    <div class="ng__pasek-p">
+      <a href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>Instagram</a>
+      <a href="https://www.booking.com/hotel/pl/koperkowe-domki-zakopane.pl.html" target="_blank" rel="noopener">Booking.com</a>
+    </div>
+  </div>
+  <div class="ng__glowny">
+    <button class="burger" id="burger" type="button" aria-label="Menu"><span></span></button>
+    <nav class="ng__nav ng__nav--l" aria-label="Menu">
+      <div class="ng__rozwin">
+        <button type="button" aria-expanded="false">Domki <i></i></button>
+        <div class="ng__mega">
+          <a class="ng__domek" href="domek-bialy.html"><img src="img/n/001-m.webp" alt=""><b>Domek Biały</b><small>Taras i balkony, salon z jadalnią</small></a>
+          <a class="ng__domek" href="domek-drewniany.html"><img src="img/n/100-m.webp" alt=""><b>Domek Drewniany</b><small>Nowy, wnętrza z sosny</small></a>
+          <div class="ng__mega-lista">
+            <p>Dla gości</p>
+            <a href="na-miejscu.html">Basen, boisko i ognisko</a>
+            <a href="galeria.html">Wszystkie zdjęcia</a>
+            <a href="rezerwacja.html">Wolne terminy</a>
+            <a href="kontakt.html#dojazd">Dojazd</a>
+          </div>
+        </div>
+      </div>
+      <a href="na-miejscu.html">Na miejscu</a>
+      <a href="galeria.html">Galeria</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="Koperkowe Domki – strona główna">
+      <span class="logo__tekst"><span class="logo__nazwa">Koperkowe Domki</span><span class="logo__miejsce">Zakopane</span></span>
+    </a>
+    <nav class="ng__nav ng__nav--p" aria-label="Kontakt">
+      <a href="kontakt.html">Kontakt</a>
+      <a class="ng__tel" href="tel:+48888254223" aria-label="Zadzwoń"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+      <a class="ng__rezerwuj" href="rezerwacja.html">Rezerwuj</a>
+    </nav>
+  </div>
+  <div class="ng__mob" id="menu">
+    <a class="ng__domek" href="domek-bialy.html"><img src="img/n/001-m.webp" alt=""><b>Domek Biały</b></a>
+    <a class="ng__domek" href="domek-drewniany.html"><img src="img/n/100-m.webp" alt=""><b>Domek Drewniany</b></a>
+    <a href="na-miejscu.html">Na miejscu</a>
+    <a href="galeria.html">Galeria</a>
+    <a href="kontakt.html">Kontakt i dojazd</a>
+    <a class="ng__mob-tel" href="tel:+48888254223"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>+48 888 254 223</a>
+    <a class="ng__mob-tel" href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>@koperkowedomki</a>
+    <a class="ng__mob-rez" href="rezerwacja.html">Sprawdź wolne terminy</a>
+  </div>
+</header>
+<!--/MENU-->
+
+<section class="hero hero--niski">
+  <img class="hero__foto" src="img/n/097.webp" alt="" style="object-position:50% 55%">
+  <div class="hero__tresc">
+    <h1>Rezerwacja</h1>
+    <p>Domek Biały i Domek Drewniany</p>
+  </div>
+</section>
+
+<section class="terminy" id="terminy">
+    <h2>Wybierz domek i termin</h2>
+  <p class="sekcja-opis">Wybierz dzień przyjazdu i wyjazdu. Kalendarz jest połączony z Roomadmin.</p>
+  <div class="kalendarze kalendarze--wybor">
+  <div class="kalendarze__lewo">
+    <div class="kalendarz" data-domek="1">
+      <div class="kalendarz__gora">
+        <h3>Domek Biały</h3>
+        <div class="kalendarz__nawigacja"><button type="button" data-krok="-1" aria-label="Poprzedni miesiąc">←</button><span class="kalendarz__miesiac"></span><button type="button" data-krok="1" aria-label="Następny miesiąc">→</button></div>
+      </div>
+      <div class="kalendarz__dni"></div>
+    </div>
+    <div class="kalendarz" data-domek="2">
+      <div class="kalendarz__gora">
+        <h3>Domek Drewniany</h3>
+        <div class="kalendarz__nawigacja"><button type="button" data-krok="-1" aria-label="Poprzedni miesiąc">←</button><span class="kalendarz__miesiac"></span><button type="button" data-krok="1" aria-label="Następny miesiąc">→</button></div>
+      </div>
+      <div class="kalendarz__dni"></div>
+    </div>
+  </div>
+    <div class="rez__domki" id="rez-domki">
+      <p class="rez__domki-tyt">Wybierz domek</p>
+      <button type="button" data-domek-rez="1"><img src="img/n/001-m.webp" alt=""><span><b>Domek Biały</b><small>Taras i balkony, salon z jadalnią</small></span></button>
+      <button type="button" data-domek-rez="2"><img src="img/n/100-m.webp" alt=""><span><b>Domek Drewniany</b><small>Nowy, wnętrza z sosny</small></span></button>
+    </div>
+  </div>
+  <div class="legenda"><span class="l-wolne">wolne</span><span class="l-zajete">zajęte</span><span class="l-wybrane">Twój pobyt</span></div>
+
+  <form class="rezerwacja" id="rezerwacja">
+    <div class="rez__kroki">
+      <p class="rez__krok"><span>1</span>Termin</p>
+      <div class="rez__daty">
+        <div><small>Przyjazd</small><b id="d-od">—</b></div>
+        <div><small>Wyjazd</small><b id="d-do">—</b></div>
+        <div><small>Noce</small><b id="d-n">—</b></div>
+      </div>
+      <div class="rezerwacja__wybor" id="wybor">Wybierz daty w kalendarzu jednego z domków.</div>
+
+      <p class="rez__krok"><span>2</span>Goście</p>
+      <div class="rez__goscie">
+        <div class="licznik"><span>Dorośli<small>od 18 lat</small></span><button type="button" data-zmien="dorosli" data-o="-1" aria-label="Mniej">−</button><output id="dorosli">2</output><button type="button" data-zmien="dorosli" data-o="1" aria-label="Więcej">+</button></div>
+        <div class="licznik"><span>Dzieci<small>do 17 lat</small></span><button type="button" data-zmien="dzieci" data-o="-1" aria-label="Mniej">−</button><output id="dzieci">0</output><button type="button" data-zmien="dzieci" data-o="1" aria-label="Więcej">+</button></div>
+      </div>
+      <label class="rez__check"><input type="checkbox" name="zwierze"> Przyjadę ze zwierzęciem</label>
+
+      <p class="rez__krok"><span>3</span>Dodatkowe prośby</p>
+      <div class="rez__prosby">
+        <label class="rez__check"><input type="checkbox" name="prosba" value="Taxi z dworca w Zakopanem"> Taxi z dworca w Zakopanem</label>
+        <label class="rez__check"><input type="checkbox" name="prosba" value="Łóżeczko dla dziecka"> Łóżeczko dla dziecka</label>
+        <label class="rez__check"><input type="checkbox" name="prosba" value="Późny przyjazd (po 20:00)"> Późny przyjazd (po 20:00)</label>
+        <label class="rez__check"><input type="checkbox" name="prosba" value="Faktura"> Potrzebuję faktury</label>
+      </div>
+
+      <p class="rez__krok"><span>4</span>Twoje dane</p>
+      <div class="rez__dane">
+        <label>Imię i nazwisko<input name="imie" required autocomplete="name"></label>
+        <label>Telefon<input name="tel" type="tel" required autocomplete="tel"></label>
+        <label class="rezerwacja__szer">E-mail<input name="email" type="email" autocomplete="email"></label>
+        <label class="rezerwacja__szer">Wiadomość<textarea name="wiad" rows="3" placeholder="Np. o której planujecie przyjazd"></textarea></label>
+      </div>
+      <label class="rez__check rez__zgoda"><input type="checkbox" name="zgoda" required> Akceptuję regulamin pobytu i politykę prywatności</label>
+    </div>
+
+    <aside class="rez__podsum" id="podsum">
+      <img id="podsum-foto" src="img/n/001-m.webp" alt="">
+      <div class="rez__podsum-tresc">
+        <p class="rez__podsum-nazwa" id="podsum-nazwa">Wybierz domek</p>
+        <dl id="podsum-dane"></dl>
+        <p class="rez__podsum-info">Po wysłaniu oddzwonimy z potwierdzeniem i ceną.</p>
+        <button class="przycisk" type="submit">Zarezerwuj</button>
+      </div>
+    </aside>
+  </form>
+</section>
+
+<!--STOPKA-->
+<section class="insta">
+  <p>Zdjęcia i nowości wrzucamy na Instagram</p>
+  <a class="insta__link" href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>@koperkowedomki</a>
+</section>
+<footer class="stopka">
+  <div class="stopka__gora">
+    <a class="logo logo--stopka" href="index.html">
+      <span class="logo__nazwa">Koperkowe Domki</span>
+      <span class="logo__miejsce">Zakopane</span>
+    </a>
+    <div>
+      <p class="stopka__tytul">Koperkowe Domki</p>
+      <p>Cyrhla 20B, 34-500 Zakopane</p>
+      <p><a href="tel:+48888254223">+48 888 254 223</a></p>
+      <p>Rezerwacje i taxi</p>
+      <div class="stopka__sociale">
+        <a href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a>
+        <a href="tel:+48888254223" aria-label="Telefon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <p class="stopka__tytul">Domki</p>
+      <p><a href="domek-bialy.html">Domek Biały</a></p>
+      <p><a href="domek-drewniany.html">Domek Drewniany</a></p>
+      <p><a href="rezerwacja.html">Wolne terminy</a></p>
+    </div>
+    <div>
+      <p class="stopka__tytul">Więcej</p>
+      <p><a href="na-miejscu.html">Na miejscu</a></p>
+      <p><a href="galeria.html">Galeria</a></p>
+      <p><a href="kontakt.html">Kontakt i dojazd</a></p>
+      <p><a href="https://www.instagram.com/koperkowedomki/" target="_blank" rel="noopener">Instagram</a></p>
+      <p><a href="https://www.booking.com/hotel/pl/koperkowe-domki-zakopane.pl.html" target="_blank" rel="noopener">Booking.com</a></p>
+    </div>
+  </div>
+  <p class="stopka__uwaga">Podgląd strony od Dawid Webdesign. Terminy w kalendarzu są przykładowe, docelowo pobierane z Roomadmin. Filmy zrobione z Waszych zdjęć. Nazwy domków robocze.</p>
+</footer>
+<!--/STOPKA-->
+
+<div class="potw" id="potw" hidden>
+  <div class="potw__okno">
+    <h2 id="potw-tytul">Dziękujemy!</h2>
+    <p class="potw__pod">Rezerwacja wysłana</p>
+    <dl class="potw__dane" id="potw-dane"></dl>
+    <p class="potw__info">Oddzwonimy, żeby potwierdzić termin i cenę.</p>
+    <button class="przycisk" id="potw-ok" type="button">Wróć na stronę</button>
+  </div>
+</div>
+
+<div class="przelot" id="przelot" hidden>
+  <div class="przelot__ekran"><video id="przelot-wideo" playsinline muted preload="none"></video><div class="przelot__pokoje" id="przelot-pokoje"></div></div>
+  <div class="przelot__pasek">
+    <p class="przelot__nazwa" id="przelot-nazwa"></p>
+    <p class="przelot__opis" id="przelot-opis"></p>
+    <ul class="przelot__cechy" id="przelot-cechy"></ul>
+    <div class="przelot__zdjecia" id="przelot-zdjecia"></div>
+    <div class="przelot__przyciski">
+      <a class="przycisk przelot__rezerwuj" id="przelot-rezerwuj" href="#terminy">Sprawdź terminy</a>
+      <button class="przycisk przycisk--obrys przelot__wszystkie" id="przelot-wszystkie" type="button">Wszystkie zdjęcia</button>
+    </div>
+    <button class="przelot__zamknij" id="przelot-zamknij" type="button" aria-label="Zamknij"><span>Zamknij </span>✕</button>
+  </div>
+</div>
+
+<div class="lupa" id="lupa" hidden>
+  <button class="lupa__strzalka lupa__strzalka--l" id="lupa-wstecz" type="button" aria-label="Poprzednie">←</button>
+  <img id="lupa-foto" alt="">
+  <button class="lupa__strzalka lupa__strzalka--p" id="lupa-dalej" type="button" aria-label="Następne">→</button>
+  <p class="lupa__licznik" id="lupa-licznik"></p>
+  <button class="lupa__zamknij" id="lupa-zamknij" type="button" aria-label="Zamknij">✕</button>
+</div>
+
+<script src="lenis.min.js"></script>
+<script src="app.js?v=26"></script>
+</body>
+</html>
