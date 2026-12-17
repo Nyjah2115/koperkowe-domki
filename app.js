@@ -311,4 +311,27 @@
     document.getElementById("potw").hidden = true;
     document.body.style.overflow = "";
   };
+
+  // animacje przy przewijaniu
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js-anim");
+    const grupy = [
+      "section h2, .sekcja-opis, .wstep p, .o-domku__tekst, .kontakt__dane, .dojazd__lista, .baner__tresc, .film__tresc, .insta, .filtry",
+      ".karta, .kafel, .mozaika figure, .siatka__foto, .kalendarz, .o-domku__film, .drugi__tresc, .kontakt__mapa, .dojazd__foto"
+    ];
+    const el = [...document.querySelectorAll(grupy.join(","))].filter(e => !e.closest(".hero, .przelot, .potw, .lupa"));
+    el.forEach(e => {
+      e.classList.add("anim");
+      const rodz = e.parentElement, bracia = [...rodz.children].filter(x => x.classList.contains("anim") || x.matches(grupy[1]));
+      const i = bracia.indexOf(e);
+      if (i > 0) e.style.setProperty("--opozn", Math.min(i, 6) * 0.08 + "s");
+      if (e.matches(".mozaika figure, .kafel, .karta, .drugi")) e.classList.add("anim-foto");
+    });
+    const io = new IntersectionObserver(w => w.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add("widac"); io.unobserve(x.target); }
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    el.forEach(e => io.observe(e));
+    // filtr galerii: pokazane od razu
+    document.querySelectorAll("[data-filtr]").forEach(b => b.addEventListener("click", () => el.forEach(e => e.classList.add("widac"))));
+  }
 })();
