@@ -226,6 +226,9 @@
       if (stan.domek === k.domek && stan.od) {
         const kk = klucz(d), a = klucz(stan.od), b = stan.do ? klucz(stan.do) : a;
         if (kk >= a && kk <= b) s.classList.add("wybrany");
+        if (kk === a) s.classList.add("poczatek");
+        if (stan.do && kk === b) s.classList.add("koniec");
+        if (kk > a && kk < b) s.classList.add("srodek");
       }
       siatka.appendChild(s);
     }
@@ -253,19 +256,53 @@
     document.getElementById("podsum-nazwa").textContent = dom ? NAZWY[dom] : "Wybierz domek";
     if (dom) document.getElementById("podsum-foto").src = "img/n/" + FOTO[dom] + "-m.webp";
     const wiersze = [
-      ["Przyjazd", stan.od ? fmt(stan.od) + " " + stan.od.getFullYear() : "—"],
-      ["Wyjazd", stan.do ? fmt(stan.do) + " " + stan.do.getFullYear() : "—"],
       ["Noce", stan.od && stan.do ? noceTxt(Math.round((stan.do - stan.od) / 864e5)) : "—"],
       ["Goście", gosTxt()],
     ];
     const pr = prosby();
-    if (pr.length) wiersze.push(["Prośby", pr.join(", ")]);
+    if (form && form.zwierze && form.zwierze.checked) wiersze.push(["Zwierzę", "tak"]);
+    if (pr.filter((x) => x !== "Zwierzę").length) wiersze.push(["Prośby", pr.filter((x) => x !== "Zwierzę").join(", ")]);
     const pelna = (d) => d ? fmt(d) + " " + d.getFullYear() : "—";
     document.getElementById("d-od").textContent = stan.od ? pelna(stan.od) : "—";
     document.getElementById("d-do").textContent = stan.do ? pelna(stan.do) : "—";
     document.getElementById("d-n").textContent = stan.od && stan.do ? Math.round((stan.do - stan.od) / 864e5) : "—";
     pd.innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+    // rozbudowane podsumowanie
+    const DNI = ["nd", "pn", "wt", "śr", "cz", "pt", "sb"];
+    const zDniem = (d) => DNI[d.getDay()] + ", " + fmt(d);
+    const OPIS = { 1: "Taras i balkony, salon z jadalnią", 2: "Nowy, wnętrza z sosny" };
+    const po = document.getElementById("podsum-opis");
+    if (po) po.textContent = dom ? OPIS[dom] : "";
+    [["p-od", stan.od], ["p-do", stan.do]].forEach(([id, d]) => {
+      const e = document.getElementById(id); if (!e) return;
+      const t = d ? zDniem(d) : "wybierz";
+      if (e.textContent !== t) { e.textContent = t; e.classList.remove("blysk"); void e.offsetWidth; e.classList.add("blysk"); }
+      e.classList.toggle("puste", !d);
+    });
+    ["d-od", "d-do", "d-n"].forEach((id) => { const e = document.getElementById(id); if (e.dataset.byl !== e.textContent) { e.dataset.byl = e.textContent; e.parentElement.classList.remove("blysk"); void e.offsetWidth; if (e.textContent !== "—") e.parentElement.classList.add("blysk"); } });
+    kroki();
   }
+  // kroki: ✓ przy zrobionych, wyróżniony bieżący, pasek postępu
+  function kroki() {
+    if (!form) return;
+    const kr = [...form.querySelectorAll(".rez__krok")];
+    const dane = form.imie && form.imie.value.trim() && form.tel && form.tel.value.trim().length >= 9;
+    const zrob = kr.map((k) => {
+      const t = k.textContent.toLowerCase();
+      if (t.includes("domek")) return !!stan.domek;
+      if (t.includes("termin")) return !!stan.do;
+      if (t.includes("goście") || t.includes("prośby")) return !!stan.do;
+      if (t.includes("dane")) return !!dane;
+      return false;
+    });
+    const akt = zrob.indexOf(false);
+    kr.forEach((k, i) => { k.classList.toggle("zrobiony", zrob[i]); k.classList.toggle("aktywny", i === akt); });
+    const ile = zrob.filter(Boolean).length;
+    const pk = document.getElementById("podsum-krok"), pp = document.getElementById("podsum-pasek");
+    if (pk) pk.textContent = ile === kr.length ? "Gotowe do wysłania" : "Krok " + (akt + 1) + " z " + kr.length;
+    if (pp) pp.style.width = Math.max(6, ile / kr.length * 100) + "%";
+  }
+  if (form) form.addEventListener("input", () => kroki());
   document.querySelectorAll("[data-zmien]").forEach((b) => b.addEventListener("click", () => {
     const k = b.dataset.zmien, min = k === "dorosli" ? 1 : 0;
     goscie[k] = Math.max(min, Math.min(10, goscie[k] + +b.dataset.o));
@@ -282,16 +319,29 @@
       wybor.textContent = "W tym zakresie jest zajęty dzień. Nowy przyjazd: " + fmt(d) + ".";
     } else {
       stan.do = d; podsumuj();
-      przewin(document.getElementById("rezerwacja"), -90);
+      const gos = [...document.querySelectorAll(".rez__krok")].find((k) => k.textContent.includes("Goście"));
+      setTimeout(() => przewin(gos || document.getElementById("rezerwacja"), -110), 450);
     }
     kal.forEach(rysuj);
     odswiez();
   }
   kal.forEach((k) => {
+    let x0 = null, y0 = 0;
+    const dni = k.el.querySelector(".kalendarz__dni");
+    dni.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    dni.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        const b = k.el.querySelector(`[data-krok="${dx < 0 ? 1 : -1}"]`); if (b) b.click();
+      }
+    });
     k.el.querySelectorAll("[data-krok]").forEach((b) => (b.onclick = () => {
       const nowy = new Date(k.m.getFullYear(), k.m.getMonth() + +b.dataset.krok, 1);
       if (nowy < new Date(dzis.getFullYear(), dzis.getMonth(), 1)) return;
       k.m = nowy; rysuj(k);
+      dni.classList.remove("w-lewo", "w-prawo"); void dni.offsetWidth;
+      dni.classList.add(+b.dataset.krok > 0 ? "w-lewo" : "w-prawo");
     }));
     rysuj(k);
   });

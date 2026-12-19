@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=33">
+<link rel="stylesheet" href="styl.css?v=34">
 </head>
 <body class="podstrona">
 
@@ -226,12 +226,21 @@
     </div>
 
     <aside class="rez__podsum" id="podsum">
-      <img id="podsum-foto" src="img/n/001-m.webp" alt="">
+      <div class="podsum__postep"><span id="podsum-krok">Krok 1</span><i><b id="podsum-pasek"></b></i></div>
+      <div class="podsum__foto"><img id="podsum-foto" src="img/n/001-m.webp" alt=""><span class="podsum__ocena"><b>9,6</b>Booking.com</span></div>
       <div class="rez__podsum-tresc">
         <p class="rez__podsum-nazwa" id="podsum-nazwa">Wybierz domek</p>
+        <p class="podsum__opis" id="podsum-opis"></p>
+        <div class="podsum__daty">
+          <div><small>Przyjazd</small><b id="p-od">wybierz</b></div>
+          <i aria-hidden="true">→</i>
+          <div><small>Wyjazd</small><b id="p-do">wybierz</b></div>
+        </div>
         <dl id="podsum-dane"></dl>
-        <p class="rez__podsum-info">Po wysłaniu oddzwonimy z potwierdzeniem i ceną.</p>
+        <ul class="podsum__wcenie"><li>Parking w cenie</li><li>Wi-Fi w cenie</li><li>Basen latem</li><li>Taxi na telefon</li></ul>
+        <p class="rez__podsum-info">Bez płatności online. Oddzwonimy z potwierdzeniem terminu i ceną.</p>
         <button class="przycisk" type="submit">Zarezerwuj</button>
+        <a class="podsum__tel" href="tel:+48888254223">Wolisz zadzwonić? +48 888 254 223</a>
       </div>
     </aside>
   </form>
@@ -335,6 +344,6 @@
 </div>
 
 <script src="lenis.min.js"></script>
-<script src="app.js?v=33"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>

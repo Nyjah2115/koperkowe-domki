@@ -804,3 +804,61 @@ html.lenis,html.lenis body{height:auto}
   .kalendarze--wybor .rez__domki img{height:100%;min-height:0}
   .kalendarze--wybor .rez__domki button > span{align-self:center;padding-right:16px}
 }
+
+/* ===== kroki rezerwacji: przejścia ===== */
+.rez__krok{transition:color .4s,opacity .4s}
+.rez__krok span{position:relative;transition:background .4s,transform .4s,box-shadow .4s}
+.rez__krok.zrobiony span{background:#5d8a6c;font-size:0}
+.rez__krok.zrobiony span::after{content:"✓";font-size:15px;color:#fff;animation:ptaszek .5s cubic-bezier(.3,1.6,.5,1)}
+.rez__krok.aktywny span{box-shadow:0 0 0 6px rgba(31,59,46,.12);animation:krokPuls 2.4s ease-in-out infinite}
+@keyframes ptaszek{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+@keyframes krokPuls{0%,100%{box-shadow:0 0 0 4px rgba(31,59,46,.14)}50%{box-shadow:0 0 0 9px rgba(31,59,46,.04)}}
+.rez__daty > div{transition:border-color .4s,background .4s}
+.rez__daty > div.blysk{animation:blysk 1s ease}
+@keyframes blysk{0%{background:#e4ede0;border-color:var(--ziel)}100%{background:#fff}}
+/* dni: wybór z animacją */
+.dzien{transition:background .25s,color .25s,transform .2s}
+.dzien.wolny:active{transform:scale(.92)}
+.dzien.srodek{background:#3f6150}
+.dzien.poczatek,.dzien.koniec{animation:dzienPop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes dzienPop{0%{transform:scale(.7)}100%{transform:none}}
+.kalendarz__dni.w-lewo{animation:wLewo .4s cubic-bezier(.2,.7,.2,1)}
+.kalendarz__dni.w-prawo{animation:wPrawo .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes wLewo{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes wPrawo{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+
+/* ===== rozbudowane podsumowanie ===== */
+.podsum__postep{padding:16px 22px 14px;border-bottom:1px solid var(--linia);display:flex;flex-direction:column;gap:9px}
+.podsum__postep span{font:500 11px var(--bez);letter-spacing:.16em;text-transform:uppercase;color:#6c736f}
+.podsum__postep i{display:block;height:3px;background:#e8ebe7;overflow:hidden}
+.podsum__postep b{display:block;height:100%;width:6%;background:var(--ziel);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.podsum__foto{position:relative}
+.podsum__foto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:opacity .3s}
+.podsum__ocena{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;background:#fff;font:500 12px var(--bez);color:var(--ziel)}
+.podsum__ocena b{background:var(--ziel);color:#fff;font:500 13px var(--bez);padding:5px 7px}
+.podsum__opis{margin:-6px 0 16px;font-size:13px;color:#6c736f}
+.podsum__daty{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px;background:#f4f6f2;margin-bottom:6px}
+.podsum__daty small{display:block;font:500 10px var(--bez);letter-spacing:.16em;text-transform:uppercase;color:#8a908c;margin-bottom:4px}
+.podsum__daty b{font:400 18px var(--szeryf);color:var(--ziel)}
+.podsum__daty b.puste{color:#a4aaa6;font-size:15px}
+.podsum__daty b.blysk{animation:pojawDate .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes pojawDate{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.podsum__daty i{font-style:normal;color:#8a908c}
+.podsum__daty div:last-child{text-align:right}
+.podsum__wcenie{list-style:none;padding:0;margin:14px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;color:#4f5753}
+.podsum__wcenie li::before{content:"✓";color:#5d8a6c;margin-right:6px}
+.podsum__tel{display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--ziel);text-decoration:none}
+.podsum__tel:hover{text-decoration:underline}
+.rez-strona #podsum-foto{height:auto;aspect-ratio:16/9}
+.rez-strona + .opinie{padding-top:80px}
+
+/* ===== kalendarz na telefonie ===== */
+@media (max-width:600px){
+  .kalendarz{padding:16px 10px 14px}
+  .kalendarz__dni{gap:4px}
+  .dzien{aspect-ratio:1;font-size:16px;min-height:44px}
+  .kalendarz__nawigacja button{width:48px;height:48px;font-size:18px}
+  .kalendarz__gora{margin-bottom:10px}
+  .kalendarz__dni::after{content:"Przesuń palcem, żeby zmienić miesiąc";grid-column:1/-1;text-align:center;font-size:11px;color:#9aa09c;padding-top:8px}
+  .tydz{font-size:11px}
+}
