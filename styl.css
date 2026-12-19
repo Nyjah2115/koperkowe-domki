@@ -870,3 +870,35 @@ html.lenis,html.lenis body{height:auto}
 .klimat__tekst{position:relative;z-index:2;margin-bottom:110px}
 .klimat__kolumny{position:relative;z-index:1}
 @media (max-width:900px){.klimat__tekst{margin-bottom:70px}}
+
+/* ===== okolica na mapie ===== */
+.okolica{padding:110px 6vw;background:#f4f4f0}
+.okolica__gora{max-width:680px;margin:0 auto 50px;text-align:center}
+.okolica__gora p{font-size:17px;line-height:1.7;color:#5e6662}
+.okolica__uklad{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:stretch}
+.okolica__lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.okolica__lista button{width:100%;display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:center;padding:13px 16px;background:#fff;border:1px solid transparent;text-align:left;cursor:pointer;color:var(--ziel);transition:border-color .3s,transform .3s,box-shadow .3s}
+.okolica__lista button:hover{transform:translateX(4px);box-shadow:0 8px 20px rgba(31,59,46,.06)}
+.okolica__lista button.aktywny{border-color:var(--ziel);box-shadow:inset 3px 0 0 var(--ziel)}
+.okolica__nr{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e7ece6;font:500 12px var(--bez);transition:background .3s,color .3s}
+.okolica__lista button.aktywny .okolica__nr{background:var(--ziel);color:#fff}
+.okolica__nazwa{font-size:14.5px;line-height:1.35}
+.okolica__km{text-align:right;font:400 20px var(--szeryf);white-space:nowrap}
+.okolica__km small{display:block;font:400 11px var(--bez);color:#8a908c}
+.okolica__mapa{min-height:560px;height:100%;background:#e9ece7;z-index:1}
+.okolica__dojazd{max-width:1240px;margin:26px auto 0;font-size:14px;color:#5e6662;line-height:1.7}
+.okolica__dojazd small{display:block;color:#9aa09c;font-size:12px}
+/* pinezki */
+.pin-dom span{position:absolute;transform:translate(-50%,-100%);margin-top:-8px;white-space:nowrap;background:var(--ziel);color:#fff;font:500 12px var(--bez);letter-spacing:.04em;padding:8px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.pin-dom span::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ziel)}
+.pin-nr{width:28px!important;height:28px!important;margin:-14px 0 0 -14px!important;border-radius:50%;background:#fff;color:var(--ziel);border:2px solid var(--ziel);display:grid!important;place-items:center;font:600 12px var(--bez);box-shadow:0 3px 10px rgba(0,0,0,.2);transition:transform .25s,background .25s,color .25s}
+.pin-nr.hover,.pin-nr.aktywny{transform:scale(1.25);background:var(--ziel);color:#fff;z-index:900!important}
+.mapa-cala{background:#fff;border:1px solid rgba(0,0,0,.2);padding:7px 12px;font:500 12px var(--bez);color:var(--ziel);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.leaflet-container{font-family:var(--bez)}
+@media (max-width:900px){
+  .okolica{padding:70px 4vw}
+  .okolica__uklad{grid-template-columns:1fr}
+  .okolica__mapa{order:-1;min-height:360px;height:360px}
+  .okolica__lista button{padding:12px}
+}
+.kafle-osm{filter:saturate(.45) sepia(.12) contrast(.95) brightness(1.03)}

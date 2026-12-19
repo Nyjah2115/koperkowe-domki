@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=37">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="styl.css?v=39">
 </head>
 <body>
 
@@ -211,18 +212,26 @@
   </div>
 </section>
 
-<section class="dojazd" id="dojazd">
-  <div class="dojazd__lista">
-    <h2>Dojazd</h2>
-    <ul>
-      <li><span>Kraków</span> ok. 2 h, 110 km</li>
-      <li><span>Katowice</span> ok. 2 h 45 min, 190 km</li>
-      <li><span>Warszawa</span> ok. 5 h 30 min, 410 km</li>
-      <li><span>Wrocław</span> ok. 4 h 30 min, 380 km</li>
-      <li><span>Aqua Park Zakopane</span> 6 km</li>
-    </ul>
+<section class="okolica" id="dojazd">
+  <div class="okolica__gora">
+    <h2>Blisko wszystkiego, a jednak w ciszy</h2>
+    <p>Domki stoją na Cyrhli, po wschodniej stronie Zakopanego, przy drodze do Morskiego Oka. Do centrum jest 10 minut autem, a taxi zamówisz pod naszym numerem.</p>
   </div>
-  <iframe class="dojazd__mapa" title="Mapa: Cyrhla 20B, Zakopane" loading="lazy" src="https://www.google.com/maps?q=Cyrhla+20B,+34-500+Zakopane&z=13&output=embed"></iframe>
+  <div class="okolica__uklad">
+    <ol class="okolica__lista">
+      <li><button type="button" data-punkt="0" data-lat="49.2914058" data-lng="19.9607094"><span class="okolica__nr">1</span><span class="okolica__nazwa">Krupówki i centrum</span><span class="okolica__km">5,8 km<small>ok. 10 min autem</small></span></button></li>
+      <li><button type="button" data-punkt="1" data-lat="49.270251" data-lng="19.9808508"><span class="okolica__nr">2</span><span class="okolica__nazwa">Kuźnice, kolejka na Kasprowy</span><span class="okolica__km">4,9 km<small>ok. 12 min autem</small></span></button></li>
+      <li><button type="button" data-punkt="2" data-lat="49.2951427" data-lng="19.9656253"><span class="okolica__nr">3</span><span class="okolica__nazwa">Aqua Park Zakopane</span><span class="okolica__km">6 km<small>ok. 10 min autem</small></span></button></li>
+      <li><button type="button" data-punkt="3" data-lat="49.2785408" data-lng="19.9629741"><span class="okolica__nr">4</span><span class="okolica__nazwa">Wielka Krokiew</span><span class="okolica__km">5,7 km<small>ok. 11 min autem</small></span></button></li>
+      <li><button type="button" data-punkt="4" data-lat="49.3007678" data-lng="19.9630396"><span class="okolica__nr">5</span><span class="okolica__nazwa">Dworzec PKP i PKS</span><span class="okolica__km">6,6 km<small>ok. 11 min autem</small></span></button></li>
+      <li><button type="button" data-punkt="5" data-lat="49.299" data-lng="19.9545"><span class="okolica__nr">6</span><span class="okolica__nazwa">Kolejka na Gubałówkę</span><span class="okolica__km">7,3 km<small>ok. 13 min autem</small></span></button></li>
+      <li><button type="button" data-punkt="6" data-lat="49.2934001" data-lng="20.0950493"><span class="okolica__nr">7</span><span class="okolica__nazwa">Wierch Poroniec, szlak na Rusinową Polanę</span><span class="okolica__km">8,3 km<small>ok. 12 min autem</small></span></button></li>
+      <li><button type="button" data-punkt="7" data-lat="49.2563575" data-lng="20.1034202"><span class="okolica__nr">8</span><span class="okolica__nazwa">Palenica Białczańska, szlak do Morskiego Oka</span><span class="okolica__km">15,4 km<small>ok. 22 min autem</small></span></button></li>
+      <li><button type="button" data-punkt="8" data-lat="49.3875854" data-lng="20.0990188"><span class="okolica__nr">9</span><span class="okolica__nazwa">Terma Bania, Białka Tatrzańska</span><span class="okolica__km">19,7 km<small>ok. 31 min autem</small></span></button></li>
+    </ol>
+    <div class="okolica__mapa" id="mapa" role="img" aria-label="Mapa: Koperkowe Domki na Cyrhli i atrakcje w okolicy"></div>
+  </div>
+  <p class="okolica__dojazd"><b>Dojazd autem:</b> Kraków ok. 2 h, Katowice ok. 2 h 45 min, Wrocław ok. 4 h 30 min, Warszawa ok. 5 h 30 min. <small>Czasy przejazdu bez korków, według OpenStreetMap.</small></p>
 </section>
 
 <!--STOPKA-->
@@ -304,6 +313,8 @@
 </div>
 
 <script src="lenis.min.js"></script>
-<script src="app.js?v=37"></script>
+<script src="leaflet.js"></script>
+<script src="mapa.js"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>
