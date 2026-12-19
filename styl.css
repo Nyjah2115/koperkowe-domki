@@ -867,3 +867,6 @@ html.lenis,html.lenis body{height:auto}
 .ng__rezerwuj{animation:none}
 .rez__krok.aktywny span{animation:none;box-shadow:0 0 0 5px rgba(31,59,46,.12)}
 .js-anim .opinie__ocena.anim b{transform:none}
+.klimat__tekst{position:relative;z-index:2;margin-bottom:110px}
+.klimat__kolumny{position:relative;z-index:1}
+@media (max-width:900px){.klimat__tekst{margin-bottom:70px}}

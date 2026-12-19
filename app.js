@@ -19,7 +19,8 @@
     for (const k of kolumny) {
       const r = k.parentElement.getBoundingClientRect();
       if (r.bottom < -200 || r.top > h + 200) continue;
-      k.style.translate = "0 " + (((r.top + r.height / 2) - h / 2) * -+k.dataset.predkosc * 2).toFixed(1) + "px";
+      const y = Math.max(-45, Math.min(45, ((r.top + r.height / 2) - h / 2) * -+k.dataset.predkosc * 2));
+      k.style.translate = "0 " + y.toFixed(1) + "px";
     }
     if (ctaMob) {
       const za = hero ? hero.getBoundingClientRect().bottom < 0 : scrollY > 300;
