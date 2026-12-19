@@ -919,3 +919,5 @@ html.lenis,html.lenis body{height:auto}
 .pin-nr{width:24px!important;height:24px!important;margin:-12px 0 0 -12px!important;font-size:11px}
 @media (max-width:900px){.okolica__mapa{height:380px}}
 @media (max-width:900px){.okolica__uklad{grid-template-columns:1fr}}
+/* telefon: zdjęcia stoją w miejscu */
+@media (max-width:900px),(hover:none){.hero__foto{animation:none!important;transform:none!important}.js-anim .anim-foto img,.js-anim .anim-foto.widac img{transform:none!important;scale:none!important}}

@@ -7,11 +7,12 @@
     if (lenis) lenis.scrollTo(el, { offset: off, duration: 1.4 });
     else el.scrollIntoView({ behavior: "smooth", block: off < -200 ? "center" : "start" });
   };
-  // parallax: zdjęcia przesuwają się wolniej niż strona
-  const parallax = spokojnie ? [] : [...document.querySelectorAll(".hero__foto, .baner > img, .film__pol img, .kafel img, .mozaika img, .karta__foto img, .drugi > img, .o-domku__film img")]
+  // parallax: zdjęcia przesuwają się wolniej niż strona (tylko na komputerze)
+  const telefon = matchMedia("(max-width: 900px), (hover: none)").matches;
+  const parallax = spokojnie || telefon ? [] : [...document.querySelectorAll(".hero__foto, .baner > img, .film__pol img, .kafel img, .mozaika img, .karta__foto img, .drugi > img, .o-domku__film img")]
     .map((img) => ({ img, box: img.parentElement, sila: img.matches(".hero__foto") ? 0.35 : img.matches(".baner > img, .drugi > img") ? 0.25 : 0.12 }));
   parallax.forEach((p) => { p.img.style.scale = p.img.matches(".hero__foto") ? "1" : "1.18"; p.img.style.willChange = "translate"; });
-  const kolumny = spokojnie ? [] : [...document.querySelectorAll("[data-predkosc]")];
+  const kolumny = spokojnie || telefon ? [] : [...document.querySelectorAll("[data-predkosc]")];
   const ctaMob = document.getElementById("cta-mob");
   const hero = document.querySelector(".hero");
   function rysujParallax() {
