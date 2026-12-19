@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=43">
+<link rel="stylesheet" href="styl.css?v=45">
 </head>
 <body class="podstrona">
 
@@ -148,31 +148,39 @@
 
 <!--OPINIE-->
 <section class="opinie" id="opinie">
-  <div class="opinie__gora">
-    <div class="opinie__ocena"><b>9,6</b><span>Wyjątkowy<br><small>41 opinii na Booking.com</small></span></div>
-    <div class="opinie__tekst">
-      <h2>Co mówią goście</h2>
-      <ul class="opinie__oceny"><li><span>Komfort</span><b>9,8</b></li><li><span>Gospodarz</span><b>9,7</b></li><li><span>Jakość do ceny</span><b>9,6</b></li><li><span>Lokalizacja</span><b>9,5</b></li></ul>
+  <div class="opinie__uklad">
+    <aside class="opinie__panel">
+      <p class="opinie__zrodlo">Booking.com</p>
+      <div class="opinie__wynik"><b>9,6</b><span>/10</span></div>
+      <p class="opinie__slowo">Wyjątkowy</p>
+      <p class="opinie__ile">41 zweryfikowanych opinii gości</p>
+      <ul class="opinie__paski"><li><span>Komfort</span><b>9,8</b><i><s style="width:98%"></s></i></li><li><span>Gospodarz</span><b>9,7</b><i><s style="width:97%"></s></i></li><li><span>Czystość</span><b>9,4</b><i><s style="width:94%"></s></i></li><li><span>Jakość do ceny</span><b>9,6</b><i><s style="width:96%"></s></i></li><li><span>Lokalizacja</span><b>9,5</b><i><s style="width:95%"></s></i></li></ul>
+      <a class="opinie__link" href="https://www.booking.com/hotel/pl/koperkowe-domki-zakopane.pl.html#tab-reviews" target="_blank" rel="noopener">Wszystkie opinie <span aria-hidden="true">↗</span></a>
+    </aside>
+    <div class="opinie__prawa">
+      <div class="opinie__naglowek">
+        <h2>Co mówią goście</h2>
+        <div class="opinie__strzalki"><button type="button" data-op="-1" aria-label="Poprzednie opinie">←</button><button type="button" data-op="1" aria-label="Następne opinie">→</button></div>
+      </div>
+      <div class="opinie__lista">
+      <figure class="opinia">
+        <div class="opinia__gwiazdki" aria-label="Ocena 10 na 10">★★★★★ <small>10/10</small></div>
+        <blockquote>„Było nas 10 dziewczyn i każda była zachwycona. Gospodarz niezwykle miły i pomocny, pozwolił zameldować się wcześniej, a nawet podwoził nas w różne miejsca. Czystość na najwyższym poziomie, widok na góry przepiękny. Już zarezerwowałam kolejny pobyt.”</blockquote>
+        <figcaption><i aria-hidden="true">A</i><span><b>Anastasiia</b>grudzień 2026</span></figcaption>
+      </figure>
+      <figure class="opinia">
+        <div class="opinia__gwiazdki" aria-label="Ocena 10 na 10">★★★★★ <small>10/10</small></div>
+        <blockquote>„Idealna lokalizacja, świetny basen, bezproblemowy kontakt z właścicielem. Domek idealny na odpoczynek po trasach górskich.”</blockquote>
+        <figcaption><i aria-hidden="true">J</i><span><b>Julia</b>sierpień 2026</span></figcaption>
+      </figure>
+      <figure class="opinia">
+        <div class="opinia__gwiazdki" aria-label="Ocena 10 na 10">★★★★★ <small>10/10</small></div>
+        <blockquote>„Bardzo sympatyczny Pan właściciel. Było czysto, bardzo nowocześnie. Plan domku jest świetnie przemyślany, idealny na 6 osób.”</blockquote>
+        <figcaption><i aria-hidden="true">D</i><span><b>Dominika</b>wrzesień 2026</span></figcaption>
+      </figure>
+      </div>
     </div>
   </div>
-  <div class="opinie__lista">
-      <figure class="opinia">
-        <div class="opinia__gwiazdki" aria-label="5 gwiazdek">★★★★★</div>
-        <blockquote>„Było nas 10 dziewczyn i każda była zachwycona. Gospodarz niezwykle miły i pomocny, pozwolił zameldować się wcześniej, a nawet podwoził nas w różne miejsca. Czystość na najwyższym poziomie, widok na góry przepiękny. Już zarezerwowałam kolejny pobyt.”</blockquote>
-        <figcaption><b>Anastasiia</b><span>grudzień 2026, Booking.com</span></figcaption>
-      </figure>
-      <figure class="opinia">
-        <div class="opinia__gwiazdki" aria-label="5 gwiazdek">★★★★★</div>
-        <blockquote>„Idealna lokalizacja, świetny basen, bezproblemowy kontakt z właścicielem. Domek idealny na odpoczynek po trasach górskich.”</blockquote>
-        <figcaption><b>Julia</b><span>sierpień 2026, Booking.com</span></figcaption>
-      </figure>
-      <figure class="opinia">
-        <div class="opinia__gwiazdki" aria-label="5 gwiazdek">★★★★★</div>
-        <blockquote>„Bardzo sympatyczny Pan właściciel. Było czysto, bardzo nowocześnie. Plan domku jest świetnie przemyślany, idealny na 6 osób.”</blockquote>
-        <figcaption><b>Dominika</b><span>wrzesień 2026, Booking.com</span></figcaption>
-      </figure>
-  </div>
-  <a class="opinie__link" href="https://www.booking.com/hotel/pl/koperkowe-domki-zakopane.pl.html#tab-reviews" target="_blank" rel="noopener">Wszystkie opinie na Booking.com</a>
 </section>
 <!--/OPINIE-->
 
@@ -344,6 +352,6 @@
 </div>
 
 <script src="lenis.min.js"></script>
-<script src="app.js?v=43"></script>
+<script src="app.js?v=45"></script>
 </body>
 </html>

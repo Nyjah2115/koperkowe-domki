@@ -925,3 +925,59 @@ html.lenis,html.lenis body{height:auto}
 .pin-nr{background:none!important;border:0!important;box-shadow:none!important;transition:none!important;width:26px!important;height:26px!important;margin:-13px 0 0 -13px!important}
 .pin-nr b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;color:var(--ziel);border:2px solid var(--ziel);font:600 11px var(--bez);box-shadow:0 3px 10px rgba(0,0,0,.2);transition:scale .25s,background .25s,color .25s;box-sizing:border-box}
 .pin-nr.hover b,.pin-nr.aktywny b{scale:1.25;background:var(--ziel);color:#fff}
+
+/* ===== opinie v2: panel z oceną + przewijany pasek ===== */
+.opinie{padding:110px 6vw;background:#f4f4f0;overflow:hidden}
+.opinie__uklad{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:330px minmax(0,1fr);gap:56px;align-items:start}
+.opinie__panel{background:var(--ziel);color:#fff;padding:36px 34px 30px}
+.opinie__zrodlo{margin:0 0 22px;font:500 11px var(--bez);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.opinie__wynik{display:flex;align-items:baseline;gap:8px;line-height:1}
+.opinie__wynik b{font:400 84px var(--szeryf);letter-spacing:-.02em}
+.opinie__wynik span{font:400 22px var(--szeryf);color:rgba(255,255,255,.55)}
+.opinie__slowo{margin:12px 0 2px;font:400 26px var(--szeryf)}
+.opinie__ile{margin:0 0 28px;font-size:13px;color:rgba(255,255,255,.65)}
+.opinie__paski{list-style:none;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;gap:13px}
+.opinie__paski li{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:13px;color:rgba(255,255,255,.8)}
+.opinie__paski b{font:400 16px var(--szeryf);color:#fff}
+.opinie__paski i{grid-column:1/-1;height:3px;background:rgba(255,255,255,.15);display:block}
+.opinie__paski s{display:block;height:100%;background:#d8c08a;transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+.js-anim .opinie__panel.anim s{transform:scaleX(0)}
+.js-anim .opinie__panel.anim.widac s{transform:none}
+.opinie .opinie__link{display:inline-flex;gap:6px;margin:28px 0 0;color:#fff;font-size:13px;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px;text-decoration:none;width:auto}
+.opinie__naglowek{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.opinie__naglowek h2{margin:0;text-align:left}
+.opinie__strzalki{display:flex;gap:10px}
+.opinie__strzalki button{width:50px;height:50px;border-radius:50%;border:1px solid var(--ziel);background:none;color:var(--ziel);font-size:18px;cursor:pointer;transition:background .25s,color .25s,opacity .25s}
+.opinie__strzalki button:hover{background:var(--ziel);color:#fff}
+.opinie__strzalki button:disabled{opacity:.25;pointer-events:none}
+.opinie .opinie__lista{max-width:none;margin:0;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px;grid-template-columns:none}
+.opinie .opinie__lista::-webkit-scrollbar{display:none}
+.opinie .opinia{flex:0 0 calc((100% - 20px)/2);scroll-snap-align:start;padding:34px 34px 28px;gap:20px}
+.opinia__gwiazdki small{margin-left:8px;letter-spacing:0;font:500 11px var(--bez);color:#8a908c}
+.opinia blockquote{font-size:20px}
+.opinia figcaption{flex-direction:row;align-items:center;gap:12px}
+.opinia figcaption i{width:38px;height:38px;border-radius:50%;background:#e7ece6;color:var(--ziel);display:grid;place-items:center;font:400 17px var(--szeryf);font-style:normal;flex:none}
+.opinia figcaption span{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#8a908c}
+.opinia figcaption b{color:var(--ziel)}
+@media (max-width:900px){
+  .opinie{padding:70px 5vw}
+  .opinie__uklad{grid-template-columns:1fr;gap:34px}
+  .opinie__panel{padding:28px 24px;display:grid;grid-template-columns:auto 1fr;gap:0 20px;align-items:center}
+  .opinie__zrodlo{grid-column:1/-1;margin-bottom:14px}
+  .opinie__wynik b{font-size:62px}
+  .opinie__slowo{margin:0;font-size:22px;align-self:end}
+  .opinie__wynik{grid-row:2/4}
+  .opinie__ile{margin:0;align-self:start}
+  .opinie__paski,.opinie .opinie__link{grid-column:1/-1}
+  .opinie__paski{margin-top:22px}
+  .opinie__strzalki{display:none}
+  .opinie .opinie__lista{margin:0 -5vw;padding:0 5vw 6px;scroll-padding:0 5vw}
+  .opinie .opinia{flex:0 0 84%;padding:26px 24px}
+  .opinia blockquote{font-size:18px}
+}
+@media (max-width:900px){
+  .opinie__uklad{grid-template-columns:minmax(0,1fr)}
+  .opinie__panel{grid-template-columns:auto minmax(0,1fr);min-width:0}
+  .opinie__prawa{min-width:0}
+  .opinie__ile{font-size:12px}
+}

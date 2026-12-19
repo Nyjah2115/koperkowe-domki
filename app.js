@@ -396,6 +396,15 @@
     }
   }
 
+  // opinie: strzałki przewijają pasek
+  document.querySelectorAll(".opinie").forEach((sek) => {
+    const lista = sek.querySelector(".opinie__lista"), btn = sek.querySelectorAll("[data-op]");
+    if (!lista || !btn.length) return;
+    const stan = () => { btn[0].disabled = lista.scrollLeft < 5; btn[1].disabled = lista.scrollLeft + lista.clientWidth > lista.scrollWidth - 5; };
+    btn.forEach((b) => b.addEventListener("click", () => { const k = lista.querySelector(".opinia"); lista.scrollBy({ left: +b.dataset.op * (k.offsetWidth + 20), behavior: "smooth" }); }));
+    lista.addEventListener("scroll", stan, { passive: true }); addEventListener("resize", stan); stan();
+  });
+
   // filtry na stronie galerii
   document.querySelectorAll("[data-filtr]").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-filtr]").forEach((x) => x.classList.toggle("aktywny", x === b));
@@ -460,7 +469,7 @@
     document.documentElement.classList.add("js-anim");
     const grupy = [
       "section h2, .sekcja-opis, .wstep p, .o-domku__tekst, .kontakt__dane, .dojazd__lista, .baner__tresc, .film__tresc, .insta, .filtry",
-      ".karta, .kafel, .mozaika figure, .siatka__foto, .opinie__lista, .opinie__ocena, .klimat__kol, .cta-pas__tresc, .kalendarz, .o-domku__film, .drugi__tresc, .kontakt__mapa, .dojazd__foto"
+      ".karta, .kafel, .mozaika figure, .siatka__foto, .opinie__lista, .opinie__panel, .klimat__kol, .cta-pas__tresc, .kalendarz, .o-domku__film, .drugi__tresc, .kontakt__mapa, .dojazd__foto"
     ];
     const el = [...document.querySelectorAll(grupy.join(","))].filter(e => !e.closest(".hero, .przelot, .potw, .lupa"));
     el.forEach(e => {
