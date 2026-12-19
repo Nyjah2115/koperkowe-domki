@@ -11,8 +11,22 @@
   const parallax = spokojnie ? [] : [...document.querySelectorAll(".hero__foto, .baner > img, .film__pol img, .kafel img, .mozaika img, .karta__foto img, .drugi > img, .o-domku__film img")]
     .map((img) => ({ img, box: img.parentElement, sila: img.matches(".hero__foto") ? 0.35 : img.matches(".baner > img, .drugi > img") ? 0.25 : 0.12 }));
   parallax.forEach((p) => { p.img.style.scale = p.img.matches(".hero__foto") ? "1" : "1.18"; p.img.style.willChange = "translate"; });
+  const kolumny = spokojnie ? [] : [...document.querySelectorAll("[data-predkosc]")];
+  const ctaMob = document.getElementById("cta-mob");
+  const hero = document.querySelector(".hero");
   function rysujParallax() {
     const h = innerHeight;
+    for (const k of kolumny) {
+      const r = k.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > h + 200) continue;
+      k.style.translate = "0 " + (((r.top + r.height / 2) - h / 2) * -+k.dataset.predkosc * 2).toFixed(1) + "px";
+    }
+    if (ctaMob) {
+      const za = hero ? hero.getBoundingClientRect().bottom < 0 : scrollY > 300;
+      const stopka = document.querySelector(".cta-pas");
+      const przy = stopka && stopka.getBoundingClientRect().top < h;
+      ctaMob.classList.toggle("widac", za && !przy);
+    }
     for (const p of parallax) {
       const r = p.box.getBoundingClientRect();
       if (r.bottom < -100 || r.top > h + 100) continue;
@@ -383,8 +397,14 @@
     document.documentElement.classList.add("js-anim");
     const grupy = [
       "section h2, .sekcja-opis, .wstep p, .o-domku__tekst, .kontakt__dane, .dojazd__lista, .baner__tresc, .film__tresc, .insta, .filtry",
-      ".karta, .kafel, .mozaika figure, .siatka__foto, .kalendarz, .o-domku__film, .drugi__tresc, .kontakt__mapa, .dojazd__foto"
+      ".karta, .kafel, .mozaika figure, .siatka__foto, .opinie__lista, .opinie__ocena, .klimat__kol, .cta-pas__tresc, .kalendarz, .o-domku__film, .drugi__tresc, .kontakt__mapa, .dojazd__foto"
     ];
+    // nagłówki: słowa wjeżdżają od dołu
+    document.querySelectorAll("section h2").forEach((h) => {
+      if (h.closest(".hero, .przelot, .potw, .lupa, .rez-strona") || h.children.length) return;
+      h.classList.add("slowa");
+      h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="slowo"><span style="--i:${i}">${w}</span></span>`).join(" ");
+    });
     const el = [...document.querySelectorAll(grupy.join(","))].filter(e => !e.closest(".hero, .przelot, .potw, .lupa"));
     el.forEach(e => {
       e.classList.add("anim");

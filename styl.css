@@ -708,3 +708,88 @@ html.lenis,html.lenis body{height:auto}
   .rez-strona .rez__kal .kalendarz{padding:14px 10px}
   .rez-strona .rez__podsum{position:static}
 }
+
+/* ===== opinie ===== */
+.opinie{padding:110px 6vw;background:#f4f4f0}
+.opinie__gora{max-width:1180px;margin:0 auto 50px;display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center}
+.opinie__ocena{display:flex;align-items:center;gap:20px}
+.opinie__ocena b{display:grid;place-items:center;width:118px;height:118px;border-radius:50%;background:var(--ziel);color:#fff;font:400 44px var(--szeryf)}
+.opinie__ocena span{font:400 26px var(--szeryf);color:var(--ziel);line-height:1.2}
+.opinie__ocena small{font:400 13px var(--bez);color:#6c736f}
+.opinie__tekst h2{text-align:left;margin:0 0 18px}
+.opinie__oceny{display:flex;flex-wrap:wrap;gap:10px 34px;list-style:none;padding:0;margin:0}
+.opinie__oceny li{display:flex;gap:10px;align-items:baseline;font-size:14px;color:#5e6662}
+.opinie__oceny b{font:400 22px var(--szeryf);color:var(--ziel)}
+.opinie__lista{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.opinia{margin:0;background:#fff;padding:30px 30px 26px;display:flex;flex-direction:column;gap:16px;transition:transform .4s,box-shadow .4s}
+.opinia:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(31,59,46,.08)}
+.opinia__gwiazdki{color:#b8964f;letter-spacing:3px;font-size:15px}
+.opinia blockquote{margin:0;font:400 19px/1.5 var(--szeryf);color:var(--ziel);flex:1}
+.opinia figcaption{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--linia);padding-top:14px}
+.opinia figcaption b{font-weight:500;font-size:14px}
+.opinia figcaption span{font-size:12px;color:#8a908c}
+.opinie__link{display:block;width:max-content;margin:40px auto 0;color:var(--ziel);font-size:14px;border-bottom:1px solid currentColor;padding-bottom:3px;text-decoration:none}
+@media (max-width:900px){
+  .opinie{padding:70px 5vw}
+  .opinie__gora{grid-template-columns:1fr;gap:26px}
+  .opinie__ocena b{width:90px;height:90px;font-size:34px}
+  .opinie__lista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -5vw;padding:0 5vw 10px}
+  .opinia{flex:0 0 84%;scroll-snap-align:center;padding:24px}
+}
+
+/* ===== klimat ===== */
+.klimat{padding:110px 6vw 130px;overflow:hidden}
+.klimat__tekst{max-width:620px;margin:0 auto 60px;text-align:center}
+.klimat__tekst p{font-size:17px;line-height:1.7;color:#5e6662}
+.klimat__kolumny{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+.klimat__kol{display:flex;flex-direction:column;gap:18px;will-change:translate}
+.klimat__kol:nth-child(2){margin-top:70px}.klimat__kol:nth-child(3){margin-top:20px}.klimat__kol:nth-child(4){margin-top:110px}
+.klimat__kol img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 1s,filter .6s}
+.klimat__kol img:nth-child(2){aspect-ratio:1/1}
+.klimat__kol img:hover{transform:scale(1.03)}
+@media (max-width:900px){
+  .klimat{padding:70px 4vw 80px}
+  .klimat__kolumny{grid-template-columns:1fr 1fr;gap:10px}
+  .klimat__kol{gap:10px}
+  .klimat__kol:nth-child(n){margin-top:0}.klimat__kol:nth-child(2n){margin-top:50px}
+}
+
+/* ===== mocniejsze CTA ===== */
+.cta-pas{position:relative;min-height:520px;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center}
+.cta-pas > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta-pas::after{content:"";position:absolute;inset:0;background:rgba(15,30,22,.55)}
+.cta-pas__tresc{position:relative;z-index:2;padding:80px 6vw;max-width:980px}
+.cta-pas h2{color:#fff;font-size:clamp(34px,4.4vw,60px);margin:0 0 14px}
+.cta-pas p{font-size:17px;opacity:.9;margin:0 0 34px}
+.cta-pas__przyciski{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-duzy{display:inline-flex;align-items:center;gap:12px;padding:20px 38px;background:#fff;color:var(--ziel);font:500 13px var(--bez);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s,transform .3s}
+.cta-duzy i{font-style:normal;transition:transform .3s}
+.cta-duzy:hover{transform:translateY(-2px)}
+.cta-duzy:hover i{transform:translateX(6px)}
+.cta-duzy--obrys{background:transparent;color:#fff;border:1px solid #fff}
+.cta-duzy--obrys:hover{background:#fff;color:var(--ziel)}
+.podstrona-bez-hero .cta-pas,.podstrona-bez-hero .cta-mob{display:none!important}
+.przycisk{position:relative;overflow:hidden;transition:background .3s,color .3s,transform .3s}
+.przycisk:hover{transform:translateY(-2px)}
+.ng__rezerwuj{animation:puls 3.2s 3s ease-in-out 2}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 8px rgba(255,255,255,.18)}}
+.cta-mob{display:none}
+@media (max-width:900px){
+  .cta-pas{min-height:440px}
+  .cta-duzy{width:100%;justify-content:center;padding:18px 20px}
+  .cta-mob{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;position:fixed;z-index:25;left:10px;right:10px;bottom:10px;padding:8px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .cta-mob.widac{transform:none}
+  .cta-mob a{display:grid;place-items:center;padding:14px 8px;font:500 12px var(--bez);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ziel);border:1px solid var(--ziel)}
+  .cta-mob .cta-mob__glowny{background:var(--ziel);color:#fff}
+  .stopka{padding-bottom:90px}
+}
+
+/* ===== subtelne animacje nagłówków ===== */
+.js-anim h2.slowa{opacity:1;transform:none}
+.slowa .slowo{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.slowa .slowo > span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms)}
+.slowa.widac .slowo > span{transform:none}
+.opinie__ocena b{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js-anim .opinie__ocena.anim b{transform:scale(.6) rotate(-20deg)}
+.js-anim .opinie__ocena.anim.widac b{transform:none}
+@media (prefers-reduced-motion:reduce){.slowa .slowo > span{transform:none!important}.cta-mob{transition:none}}
