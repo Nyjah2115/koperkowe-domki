@@ -398,9 +398,9 @@
 
   // opinie: pełne opinie, kropki i przesuwanie palcem
   document.querySelectorAll(".opb").forEach((sek) => {
-    const k = [...sek.querySelectorAll(".opb__op")], d = [...sek.querySelectorAll("[data-opb]")];
+    const k = [...sek.querySelectorAll(".opb__op")], d = [...sek.querySelectorAll("[data-opb]")], f = [...sek.querySelectorAll(".opb__foto img")];
     let i = 0;
-    const pokaz = (n) => { i = (n + k.length) % k.length; k.forEach((x, j) => x.classList.toggle("aktywny", j === i)); d.forEach((x, j) => x.classList.toggle("aktywny", j === i)); };
+    const pokaz = (n) => { i = (n + k.length) % k.length; k.forEach((x, j) => x.classList.toggle("aktywny", j === i)); d.forEach((x, j) => x.classList.toggle("aktywny", j === i)); f.forEach((x, j) => x.classList.toggle("aktywny", j === i)); };
     d.forEach((b) => b.addEventListener("click", () => pokaz(+b.dataset.opb)));
     let x0 = null;
     const pas = sek.querySelector(".opb__karty");
