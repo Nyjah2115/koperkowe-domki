@@ -1074,3 +1074,41 @@ body{font-weight:400;color:#2b332f}
   .op__dol{flex-direction:column;align-items:flex-start;gap:22px;margin-top:30px}
   .op__foty{min-height:300px}
 }
+
+/* ===== opinie B: zdjęcie + pełna opinia (wzór: Ranczo w Dolinie) ===== */
+.opb{max-width:1300px;margin:0 auto;padding:110px 6vw;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:70px;align-items:center}
+.opb__foto{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.opb h2{text-align:left;margin:0 0 30px}
+.opb__karty{display:grid}
+.opb__op{grid-area:1/1;border:1px solid var(--linia);background:#fff;padding:34px 36px;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.opb__op.aktywny{opacity:1;visibility:visible;transition:opacity .5s}
+.opb__op header{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.opb__op header span:nth-child(2){font-size:13px;color:#5b635f;line-height:1.4}
+.opb__op header b{display:block;font-size:15px;font-weight:600;color:var(--tekst)}
+.opb__b,.hero__b{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:#003b95;color:#fff;font:700 15px Arial,sans-serif;flex:none}
+.opb__10{margin-left:auto;display:grid;place-items:center;min-width:34px;height:34px;border-radius:6px 6px 6px 0;background:#003b95;color:#fff;font:700 15px Arial,sans-serif}
+.opb__op h3{font:400 22px/1.35 var(--szeryf);color:var(--ziel);margin:0 0 14px}
+.opb__op p{margin:0 0 12px;color:#3d4541}
+.opb__op p:last-child{margin-bottom:0}
+.opb__kropki{display:flex;gap:4px;margin-top:20px}
+.opb__kropki button{width:24px;height:24px;border:0;background:none;padding:8px;cursor:pointer;position:relative}
+.opb__kropki button::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#cfcfc6;transition:background .3s}
+.opb__kropki button.aktywny::after{background:var(--ziel)}
+.opb__zrodlo{display:inline-block;margin-top:12px;font-size:13px;color:#5b635f;text-decoration:none;border-bottom:1px solid #cfcfc6}
+/* plakietka na zdjęciu głównym (wzór: Folwark Łękuk) */
+.hero__oceny{position:absolute;z-index:3;left:34px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;color:#fff;text-decoration:none;font-size:13px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.hero__oceny span{display:flex;flex-direction:column}
+.hero__oceny b{font:500 26px/1.2 var(--bez)}
+.hero__oceny .hero__slowo{font:400 13px var(--bez)}
+.hero__oceny .hero__b{background:#fff;color:#003b95;width:38px;height:38px;font-size:19px;text-shadow:none}
+@media (max-width:900px){
+  .opb{grid-template-columns:1fr;gap:30px;padding:60px 5vw}
+  .opb__foto{aspect-ratio:4/3}
+  .opb__op{padding:24px}
+  .hero__oceny{left:auto;right:12px;top:78px;transform:none;flex-direction:row;align-items:center;gap:12px;background:rgba(0,0,0,.35);padding:8px 12px;font-size:11px;text-shadow:none}
+  .hero__oceny b{font-size:17px}
+  .hero__oceny .hero__b{width:28px;height:28px;font-size:14px}
+  .hero__oceny span:last-child{display:none}
+}
+.hero__oceny .hero__b{display:grid;flex-direction:row}
+@media (max-width:900px){.hero__oceny{top:118px}}

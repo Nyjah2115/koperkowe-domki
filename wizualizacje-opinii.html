@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wizualizacje opinii</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ziel:#1f3b2e;--tekst:#2b332f;--szary:#5b635f;--linia:#e3e3dc;--szeryf:"Marcellus",Georgia,serif;--bez:"Montserrat",Arial,sans-serif;--booking:#003b95}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.65 var(--bez);color:var(--tekst);background:#fff}
+.etykieta{background:#111;color:#fff;font:500 13px var(--bez);padding:10px 24px;letter-spacing:.04em}
+h2{font:400 clamp(30px,3.4vw,44px)/1.15 var(--szeryf);color:var(--ziel);margin:0}
+.b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--booking);color:#fff;font:700 15px Arial,sans-serif;flex:none}
+.ocena10{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:6px 6px 6px 0;background:var(--booking);color:#fff;font:700 15px Arial,sans-serif}
+
+/* ===== A: lista jak na Bookingu (wzór: Airbnb / Booking, pełne opinie) ===== */
+.a{padding:100px 6vw}
+.a__gora{max-width:1180px;margin:0 auto 50px;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;border-bottom:1px solid var(--linia);padding-bottom:34px}
+.a__wynik{display:flex;align-items:center;gap:14px}
+.a__wynik .ocena10{min-width:52px;height:52px;font-size:20px}
+.a__wynik p{margin:0;line-height:1.35}
+.a__wynik b{font-size:17px}
+.a__oceny{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--szary);margin:0;padding:0;list-style:none}
+.a__oceny b{color:var(--tekst);margin-left:6px}
+.a__lista{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:50px 80px}
+.a__op header{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:14px}
+.a__kto b{display:block;font-weight:600}
+.a__kto span{font-size:13px;color:var(--szary)}
+.a__op h3{font:600 16px/1.4 var(--bez);margin:0 0 8px}
+.a__op p{margin:0;color:#3d4541}
+.a__wiecej{display:block;width:max-content;margin:56px auto 0;padding:14px 26px;border:1px solid var(--tekst);color:var(--tekst);text-decoration:none;font-weight:500;border-radius:8px}
+
+/* ===== B: oceny z platform + pełna opinia przy zdjęciu (wzór: Folwark Łękuk + Ranczo w Dolinie) ===== */
+.b-hero{position:relative;height:560px;background:url(img/n/001.webp) center 55%/cover}
+.b-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 40%)}
+.b-hero h1{position:absolute;inset:0;margin:0;display:grid;place-items:center;font:400 64px var(--szeryf);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4);z-index:1;text-align:center;padding:0 20px}
+.b-plat{position:absolute;left:34px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:26px;color:#fff}
+.b-plat a{color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.b-plat strong{font:500 24px var(--bez)}
+.b-plat .b{background:#fff;color:var(--booking);width:38px;height:38px;font-size:19px}
+.b-sek{padding:100px 6vw;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:70px;max-width:1300px;margin:0 auto;align-items:center}
+.b-sek img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.b-op{border:1px solid var(--linia);padding:34px 36px}
+.b-op header{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.b-op header span{font-size:13px;color:var(--szary)}
+.b-op header b{display:block;font-size:15px;color:var(--tekst)}
+.b-op .ocena10{margin-left:auto}
+.b-op header .b,.b-op header .ocena10{color:#fff;font-size:15px}
+.b-op h3{font:400 22px/1.35 var(--szeryf);color:var(--ziel);margin:0 0 14px}
+.b-op p{margin:0 0 14px;color:#3d4541}
+.b-kropki{display:flex;gap:8px;margin-top:22px}
+.b-kropki i{width:8px;height:8px;border-radius:50%;background:#cfcfc6}
+.b-kropki i:first-child{background:var(--ziel)}
+.b-zrodlo{margin-top:16px;font-size:13px;color:var(--szary)}
+
+/* ===== C: karuzela kart z tytułami (wzór: CABN) ===== */
+.c{padding:100px 0 100px 6vw;background:#f4f1ea;overflow:hidden}
+.c__gora{display:flex;justify-content:space-between;align-items:end;padding-right:6vw;margin-bottom:40px;max-width:1300px}
+.c__strz{display:flex;gap:10px}
+.c__strz span{width:48px;height:48px;border:1px solid var(--ziel);display:grid;place-items:center;color:var(--ziel)}
+.c__pas{display:flex;gap:20px}
+.c__k{flex:0 0 400px;background:var(--ziel);color:#fff;padding:34px 34px 30px;display:flex;flex-direction:column;min-height:420px}
+.c__k--foto{flex:0 0 300px;padding:0;background:#ccc url(img/n/081-m.webp) center/cover}
+.c__zr{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.75);margin-bottom:26px}
+.c__zr .ocena10{min-width:30px;height:30px;font-size:13px;background:#fff;color:var(--booking)}
+.c__k h3{font:400 25px/1.3 var(--szeryf);margin:0 0 18px}
+.c__k p{margin:0;font-size:14.5px;color:rgba(255,255,255,.85);flex:1}
+.c__kto{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;color:rgba(255,255,255,.75)}
+.c__kto b{color:#fff;font-weight:500}
+
+@media (max-width:900px){
+  .a{padding:60px 5vw}.a__lista{grid-template-columns:1fr;gap:36px}
+  .b-hero{height:520px}.b-hero h1{font-size:40px}.b-plat{left:auto;right:16px;top:auto;bottom:18px;transform:none;flex-direction:row;gap:18px;background:rgba(0,0,0,.35);padding:10px 14px}
+  .b-plat a{font-size:11px}.b-plat strong{font-size:18px}.b-plat .b{display:none}
+  .b-sek{grid-template-columns:1fr;gap:30px;padding:60px 5vw}.b-op{padding:24px}
+  .c{padding:60px 0 60px 5vw}.c__k{flex-basis:82vw}.c__k--foto{display:none}.c__strz{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="etykieta" id="a">A. Lista jak na Bookingu: pełne opinie z tytułem, oceną 10 i rodzajem pobytu (wzór: Booking / Airbnb)</div>
+<section class="a">
+  <div class="a__gora">
+    <div>
+      <h2>Opinie gości</h2>
+      <div class="a__wynik" style="margin-top:18px"><span class="ocena10">9,6</span><p><b>Wyjątkowy</b><br><span style="font-size:13px;color:var(--szary)">41 opinii na Booking.com</span></p></div>
+    </div>
+    <ul class="a__oceny"><li>Komfort<b>9,8</b></li><li>Personel<b>9,7</b></li><li>Czystość<b>9,4</b></li><li>Lokalizacja<b>9,5</b></li></ul>
+  </div>
+  <div class="a__lista">
+    <article class="a__op"><header><div class="a__kto"><b>Anastasiia</b><span>Polska, grupa, 2 noce, grudzień 2026</span></div><span class="ocena10">10</span></header>
+      <h3>Dziękujemy za cudowną gościnność i atmosferę. Na pewno jeszcze wrócimy! ❤️</h3>
+      <p>Chciałabym z całego serca polecić ten domek! ❤️ Było nas 10 dziewczyn i każda z nas była absolutnie zachwycona pobytem. Gospodarz okazał się niezwykle miły, serdeczny i pomocny. Bez problemu pozwolił nam zameldować się wcześniej, a przez wszystkie trzy dni naszego pobytu służył pomocą…</p></article>
+    <article class="a__op"><header><div class="a__kto"><b>Sieńko</b><span>Polska, grupa, 2 noce, wrzesień 2025</span></div><span class="ocena10">10</span></header>
+      <h3>Pobyt idealny, czułam się jak w domu.</h3>
+      <p>Domek bardzo duży, przestronny, wygodny, idealny dla większej grupy, piękne widoki. Wszystko na najwyższym poziomie, pokoje bogato wyposażone. Na terenie obiektu znajduje się basen, miejsce do grillowania a także taras. Lokalizacja idealna, z dala od miejskiego zgiełku…</p></article>
+    <article class="a__op"><header><div class="a__kto"><b>Marek</b><span>Polska, grupa, 2 noce, wrzesień 2026</span></div><span class="ocena10">10</span></header>
+      <h3>Polecam serdecznie, miło było</h3>
+      <p>Obiekt spełnił oczekiwania na najwyższym poziomie. Po dotarciu do domku czekały na nas piękne i czyste wnętrza oraz wygodne łóżka. Polecam każdemu :)</p></article>
+    <article class="a__op"><header><div class="a__kto"><b>Zbyszko</b><span>Polska, para, 1 noc, listopad 2024</span></div><span class="ocena10">10</span></header>
+      <h3>Super obsługa i świetne warunki noclegu</h3>
+      <p>Bardzo wysoka jakość obsługi, właściciele byli bardzo pomocni i umilili nam nasz pobyt. Zdecydowanie tam jeszcze wrócimy i z czystym sercem mogę polecić te domki każdemu, kto wybiera się w tamte strony.</p></article>
+  </div>
+  <a class="a__wiecej" href="#">Pokaż wszystkie 41 opinii</a>
+</section>
+
+<div class="etykieta" id="b">B. Oceny z platform na zdjęciu głównym + jedna pełna opinia przy zdjęciu (wzór: Folwark Łękuk + Ranczo w Dolinie)</div>
+<section class="b-hero">
+  <h1>Domki pod Giewontem</h1>
+  <div class="b-plat">
+    <a href="#"><span class="b">B.</span>Booking<strong>9,6</strong></a>
+    <a href="#">41 opinii<strong style="font-size:13px;font-weight:400">Wyjątkowy</strong></a>
+  </div>
+</section>
+<section class="b-sek">
+  <img src="img/n/073-m.webp" alt="">
+  <div>
+    <h2 style="margin-bottom:30px">Opinie naszych gości</h2>
+    <div class="b-op">
+      <header><span class="b">B.</span><span><b>Anastasiia</b>grupa, 2 noce, grudzień 2026</span><span class="ocena10">10</span></header>
+      <h3>Dziękujemy za cudowną gościnność i atmosferę. Na pewno jeszcze wrócimy! ❤️</h3>
+      <p>Chciałabym z całego serca polecić ten domek! ❤️ Było nas 10 dziewczyn i każda z nas była absolutnie zachwycona pobytem. Gospodarz okazał się niezwykle miły, serdeczny i pomocny. Bez problemu pozwolił nam zameldować się wcześniej, a przez wszystkie trzy dni naszego pobytu służył pomocą, a nawet pomagał nam z transportem i podwoził nas w różne miejsca.</p>
+      <p>W Zakopanem byłam już wielokrotnie, ale ten pobyt zdecydowanie był najlepszy ze wszystkich! Co więcej, nie zdążyłyśmy jeszcze dobrze wyjechać, a ja już zarezerwowałam u gospodarza kolejny pobyt na przyszły miesiąc. 😍</p>
+    </div>
+    <div class="b-kropki"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="b-zrodlo">9,6 na Booking.com, 41 opinii</p>
+  </div>
+</section>
+
+<div class="etykieta" id="c">C. Karuzela kart z tytułem opinii i zdjęciem między kartami (wzór: CABN)</div>
+<section class="c">
+  <div class="c__gora"><h2>Co piszą goście</h2><div class="c__strz"><span>←</span><span>→</span></div></div>
+  <div class="c__pas">
+    <article class="c__k"><div class="c__zr"><span class="ocena10">10</span>BOOKING.COM</div>
+      <h3>Pobyt idealny, czułam się jak w domu.</h3>
+      <p>Domek bardzo duży, przestronny, wygodny, idealny dla większej grupy, piękne widoki. Na terenie obiektu basen, miejsce do grillowania a także taras. Już planujemy kolejny wypad!</p>
+      <div class="c__kto"><b>Sieńko</b>, wrzesień 2025</div></article>
+    <div class="c__k c__k--foto"></div>
+    <article class="c__k"><div class="c__zr"><span class="ocena10">10</span>BOOKING.COM</div>
+      <h3>Super obsługa i świetne warunki noclegu</h3>
+      <p>Bardzo wysoka jakość obsługi, właściciele byli bardzo pomocni i umilili nam nasz pobyt. Zdecydowanie tam jeszcze wrócimy.</p>
+      <div class="c__kto"><b>Zbyszko</b>, listopad 2024</div></article>
+    <article class="c__k"><div class="c__zr"><span class="ocena10">10</span>BOOKING.COM</div>
+      <h3>Polecam serdecznie, miło było</h3>
+      <p>Po dotarciu do domku czekały na nas piękne i czyste wnętrza oraz wygodne łóżka. Polecam każdemu :)</p>
+      <div class="c__kto"><b>Marek</b>, wrzesień 2026</div></article>
+  </div>
+</section>
+
+</body>
+</html>

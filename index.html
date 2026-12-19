@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="leaflet.css">
-<link rel="stylesheet" href="styl.css?v=51">
+<link rel="stylesheet" href="styl.css?v=53">
 </head>
 <body>
 
@@ -84,6 +84,7 @@
     <h1>Domki pod Giewontem</h1>
     <p>Cyrhla, 10 minut autem od Krupówek</p>
   </div>
+  <a class="hero__oceny" href="https://www.booking.com/hotel/pl/koperkowe-domki-zakopane.pl.html#tab-reviews" target="_blank" rel="noopener"><span class="hero__b">B.</span><span>Booking<b>9,6</b></span><span>41 opinii<b class="hero__slowo">Wyjątkowy</b></span></a>
   <form class="szybka" id="szybka">
     <label><span>Przyjazd</span><input type="date" name="od" required></label>
     <label><span>Wyjazd</span><input type="date" name="do" required></label>
@@ -161,43 +162,44 @@
 </section>
 
 <!--OPINIE-->
-<section class="op" id="opinie">
-  <div class="op__lewa">
-    <p class="op__licznik"><span id="op-nr">1</span> / 6<em>Goście o nas</em></p>
-    <div class="op__cytaty">
-      <figure class="op__cytat aktywny" data-nr="0">
-        <blockquote>„Było nas 10 dziewczyn i każda była zachwycona. Gospodarz niezwykle miły i pomocny, pozwolił zameldować się wcześniej, a nawet podwoził nas w różne miejsca. Czystość na najwyższym poziomie, widok na góry przepiękny. Już zarezerwowałam kolejny pobyt.”</blockquote>
-        <figcaption><span class="op__b" aria-hidden="true">B.</span><span><b>Anastasiia</b>opinia na Booking.com, grudzień 2026</span></figcaption>
-      </figure>
-      <figure class="op__cytat" data-nr="1">
-        <blockquote>„Idealna lokalizacja, świetny basen, bezproblemowy kontakt z właścicielem. Domek idealny na odpoczynek po trasach górskich.”</blockquote>
-        <figcaption><span class="op__b" aria-hidden="true">B.</span><span><b>Julia</b>opinia na Booking.com, sierpień 2026</span></figcaption>
-      </figure>
-      <figure class="op__cytat" data-nr="2">
-        <blockquote>„Bardzo sympatyczny Pan właściciel. Było czysto, bardzo nowocześnie. Plan domku jest świetnie przemyślany, idealny na 6 osób.”</blockquote>
-        <figcaption><span class="op__b" aria-hidden="true">B.</span><span><b>Dominika</b>opinia na Booking.com, wrzesień 2026</span></figcaption>
-      </figure>
-      <figure class="op__cytat" data-nr="3">
-        <blockquote>„Po dotarciu do domku czekały na nas piękne i czyste wnętrza oraz wygodne łóżka. Polecam każdemu :)”</blockquote>
-        <figcaption><span class="op__b" aria-hidden="true">B.</span><span><b>Marek</b>opinia na Booking.com, wrzesień 2026</span></figcaption>
-      </figure>
-      <figure class="op__cytat" data-nr="4">
-        <blockquote>„Mieszkanie było czyste, komfortowe i wszystko było dobrze przemyślane. Właściciel jest bardzo miły i pomocny.”</blockquote>
-        <figcaption><span class="op__b" aria-hidden="true">B.</span><span><b>Yuliia</b>opinia na Booking.com, marzec 2026</span></figcaption>
-      </figure>
-      <figure class="op__cytat" data-nr="5">
-        <blockquote>„Domek bardzo duży, przestronny, idealny dla większej grupy, piękne widoki. Basen, grill i taras. Lokalizacja z dala od miejskiego zgiełku, cisza i spokój. Już planujemy kolejny wypad!”</blockquote>
-        <figcaption><span class="op__b" aria-hidden="true">B.</span><span><b>Sieńko</b>opinia na Booking.com, wrzesień 2025</span></figcaption>
-      </figure>
+<section class="opb" id="opinie">
+  <img class="opb__foto" loading="lazy" src="img/n/073.webp" alt="Owce na drodze na Cyrhli">
+  <div class="opb__prawa">
+    <h2>Opinie naszych gości</h2>
+    <div class="opb__karty">
+      <article class="opb__op aktywny">
+        <header><span class="opb__b" aria-hidden="true">B.</span><span><b>Anastasiia</b>grupa, 2 noce, grudzień 2026</span><span class="opb__10" aria-label="Ocena 10 na 10">10</span></header>
+        <h3>Dziękujemy za cudowną gościnność i atmosferę. Na pewno jeszcze wrócimy! ❤️</h3>
+        <p>Chciałabym z całego serca polecić ten domek! ❤️ Było nas 10 dziewczyn i każda z nas była absolutnie zachwycona pobytem. Gospodarz okazał się niezwykle miły, serdeczny i pomocny. Bez problemu pozwolił nam zameldować się wcześniej, a przez wszystkie trzy dni naszego pobytu służył pomocą, a nawet pomagał nam z transportem i podwoził nas w różne miejsca.</p><p>W Zakopanem byłam już wielokrotnie, ale ten pobyt zdecydowanie był najlepszy ze wszystkich! Co więcej, nie zdążyłyśmy jeszcze dobrze wyjechać, a ja już zarezerwowałam u gospodarza kolejny pobyt na przyszły miesiąc. 😍</p>
+      </article>
+      <article class="opb__op">
+        <header><span class="opb__b" aria-hidden="true">B.</span><span><b>Sieńko</b>grupa, 2 noce, wrzesień 2025</span><span class="opb__10" aria-label="Ocena 10 na 10">10</span></header>
+        <h3>Pobyt idealny, czułam się jak w domu.</h3>
+        <p>Domek bardzo duży, przestronny, wygodny, idealny dla większej grupy, piękne widoki. Wszystko na najwyższym poziomie, pokoje bogato wyposażone. Na terenie obiektu znajduje się basen, miejsce do grillowania a także taras.</p><p>Lokalizacja idealna, z dala od miejskiego zgiełku co zapewnia ciszę i spokój. Właściciel bezproblemowy, wyrozumiały i zaangażowany w stworzenie gościom przyjemnych warunków wypoczynku. Jesteśmy zachwyceni, wszystkim serdecznie polecamy! Już planujemy kolejny wypad!</p>
+      </article>
+      <article class="opb__op">
+        <header><span class="opb__b" aria-hidden="true">B.</span><span><b>Dominika</b>grupa, 2 noce, wrzesień 2026</span><span class="opb__10" aria-label="Ocena 10 na 10">10</span></header>
+        <h3>Wyjątkowy</h3>
+        <p>Bardzo sympatyczny Pan właściciel, domek w lokalizacji która nam odpowiadała. Było czysto, bardzo nowocześnie. Plan domku jest świetnie przemyślany, idealny na 6 osób, czuliśmy się komfortowo i świetnie zaopiekowani.</p>
+      </article>
+      <article class="opb__op">
+        <header><span class="opb__b" aria-hidden="true">B.</span><span><b>Julia</b>podróż w pojedynkę, 5 nocy, sierpień 2026</span><span class="opb__10" aria-label="Ocena 10 na 10">10</span></header>
+        <h3>Wyjątkowy</h3>
+        <p>Idealna lokalizacja, świetny basen, bezproblemowy kontakt z właścicielem. Domek idealny na odpoczynek po trasach górskich 😍. Dziękujemy za super pobyt</p>
+      </article>
+      <article class="opb__op">
+        <header><span class="opb__b" aria-hidden="true">B.</span><span><b>Marek</b>grupa, 2 noce, wrzesień 2026</span><span class="opb__10" aria-label="Ocena 10 na 10">10</span></header>
+        <h3>Polecam serdecznie, miło było</h3>
+        <p>Obiekt spełnił oczekiwania na najwyższym poziomie. Po dotarciu do domku czekały na nas piękne i czyste wnętrza oraz wygodne łóżka. Polecam każdemu :)</p>
+      </article>
+      <article class="opb__op">
+        <header><span class="opb__b" aria-hidden="true">B.</span><span><b>Zbyszko</b>para, 1 noc, listopad 2024</span><span class="opb__10" aria-label="Ocena 10 na 10">10</span></header>
+        <h3>Super obsługa i świetne warunki noclegu</h3>
+        <p>Bardzo wysoka jakość obsługi, właściciele byli bardzo pomocni i umilili nam nasz pobyt. Zdecydowanie tam jeszcze wrócimy i z czystym sercem mogę polecić te domki każdemu, kto wybiera się w tamte strony.</p>
+      </article>
     </div>
-    <div class="op__dol">
-      <div class="op__strzalki"><button type="button" data-op="-1" aria-label="Poprzednia opinia">←</button><button type="button" data-op="1" aria-label="Następna opinia">→</button></div>
-      <a class="op__ocena" href="https://www.booking.com/hotel/pl/koperkowe-domki-zakopane.pl.html#tab-reviews" target="_blank" rel="noopener"><b>9,6</b> na Booking.com, 41 opinii</a>
-    </div>
-  </div>
-  <div class="op__foty" aria-hidden="true">
-    <img loading="lazy" src="img/n/081-m.webp" alt="">
-    <img loading="lazy" src="img/n/073-m.webp" alt="">
+    <div class="opb__kropki"><button type="button" data-opb="0" aria-label="Opinia 1" class=aktywny></button><button type="button" data-opb="1" aria-label="Opinia 2"></button><button type="button" data-opb="2" aria-label="Opinia 3"></button><button type="button" data-opb="3" aria-label="Opinia 4"></button><button type="button" data-opb="4" aria-label="Opinia 5"></button><button type="button" data-opb="5" aria-label="Opinia 6"></button></div>
+    <a class="opb__zrodlo" href="https://www.booking.com/hotel/pl/koperkowe-domki-zakopane.pl.html#tab-reviews" target="_blank" rel="noopener">9,6 na Booking.com, 41 opinii</a>
   </div>
 </section>
 <!--/OPINIE-->
@@ -320,6 +322,6 @@
 <script src="lenis.min.js"></script>
 <script src="leaflet.js"></script>
 <script src="mapa.js"></script>
-<script src="app.js?v=51"></script>
+<script src="app.js?v=53"></script>
 </body>
 </html>

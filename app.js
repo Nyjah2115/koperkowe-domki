@@ -396,15 +396,16 @@
     }
   }
 
-  // opinie: jedna na raz, strzałki
-  document.querySelectorAll(".op").forEach((sek) => {
-    const c = [...sek.querySelectorAll(".op__cytat")], nr = sek.querySelector("#op-nr");
+  // opinie: pełne opinie, kropki i przesuwanie palcem
+  document.querySelectorAll(".opb").forEach((sek) => {
+    const k = [...sek.querySelectorAll(".opb__op")], d = [...sek.querySelectorAll("[data-opb]")];
     let i = 0;
-    const pokaz = (n) => { c[i].classList.remove("aktywny"); i = (n + c.length) % c.length; c[i].classList.add("aktywny"); nr.textContent = i + 1; };
-    sek.querySelectorAll("[data-op]").forEach((b) => b.addEventListener("click", () => pokaz(i + +b.dataset.op)));
+    const pokaz = (n) => { i = (n + k.length) % k.length; k.forEach((x, j) => x.classList.toggle("aktywny", j === i)); d.forEach((x, j) => x.classList.toggle("aktywny", j === i)); };
+    d.forEach((b) => b.addEventListener("click", () => pokaz(+b.dataset.opb)));
     let x0 = null;
-    sek.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    sek.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) pokaz(i + (dx < 0 ? 1 : -1)); x0 = null; });
+    const pas = sek.querySelector(".opb__karty");
+    pas.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    pas.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) pokaz(i + (dx < 0 ? 1 : -1)); x0 = null; });
   });
 
   // filtry na stronie galerii
@@ -471,7 +472,7 @@
     document.documentElement.classList.add("js-anim");
     const grupy = [
       "section h2, .sekcja-opis, .wstep p, .o-domku__tekst, .kontakt__dane, .dojazd__lista, .baner__tresc, .film__tresc, .insta, .filtry",
-      ".karta, .kafel, .mozaika figure, .siatka__foto, .op__lewa, .op__foty, .klimat__kol, .cta-pas__tresc, .kalendarz, .o-domku__film, .drugi__tresc, .kontakt__mapa, .dojazd__foto"
+      ".karta, .kafel, .mozaika figure, .siatka__foto, .opb__foto, .opb__prawa, .klimat__kol, .cta-pas__tresc, .kalendarz, .o-domku__film, .drugi__tresc, .kontakt__mapa, .dojazd__foto"
     ];
     const el = [...document.querySelectorAll(grupy.join(","))].filter(e => !e.closest(".hero, .przelot, .potw, .lupa"));
     el.forEach(e => {
