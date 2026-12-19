@@ -892,7 +892,7 @@ html.lenis,html.lenis body{height:auto}
 .pin-dom span{position:absolute;transform:translate(-50%,-100%);margin-top:-8px;white-space:nowrap;background:var(--ziel);color:#fff;font:500 12px var(--bez);letter-spacing:.04em;padding:8px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .pin-dom span::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ziel)}
 .pin-nr{width:28px!important;height:28px!important;margin:-14px 0 0 -14px!important;border-radius:50%;background:#fff;color:var(--ziel);border:2px solid var(--ziel);display:grid!important;place-items:center;font:600 12px var(--bez);box-shadow:0 3px 10px rgba(0,0,0,.2);transition:transform .25s,background .25s,color .25s}
-.pin-nr.hover,.pin-nr.aktywny{transform:scale(1.25);background:var(--ziel);color:#fff;z-index:900!important}
+.pin-nr.hover,.pin-nr.aktywny{z-index:900!important}
 .mapa-cala{background:#fff;border:1px solid rgba(0,0,0,.2);padding:7px 12px;font:500 12px var(--bez);color:var(--ziel);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.1)}
 .leaflet-container{font-family:var(--bez)}
 @media (max-width:900px){
@@ -921,3 +921,7 @@ html.lenis,html.lenis body{height:auto}
 @media (max-width:900px){.okolica__uklad{grid-template-columns:1fr}}
 /* telefon: zdjęcia stoją w miejscu */
 @media (max-width:900px),(hover:none){.hero__foto{animation:none!important;transform:none!important}.js-anim .anim-foto img,.js-anim .anim-foto.widac img{transform:none!important;scale:none!important}}
+/* mapa: numerki bez trzęsienia (Leaflet ustawia transform na samej pinezce) */
+.pin-nr{background:none!important;border:0!important;box-shadow:none!important;transition:none!important;width:26px!important;height:26px!important;margin:-13px 0 0 -13px!important}
+.pin-nr b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;color:var(--ziel);border:2px solid var(--ziel);font:600 11px var(--bez);box-shadow:0 3px 10px rgba(0,0,0,.2);transition:scale .25s,background .25s,color .25s;box-sizing:border-box}
+.pin-nr.hover b,.pin-nr.aktywny b{scale:1.25;background:var(--ziel);color:#fff}

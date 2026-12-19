@@ -13,7 +13,7 @@
   const przyciski = [...document.querySelectorAll("[data-punkt]")];
   const punkty = przyciski.map((b, i) => {
     const ll = [+b.dataset.lat, +b.dataset.lng];
-    const m = L.marker(ll, { icon: L.divIcon({ className: "pin-nr", html: String(i + 1), iconSize: [28, 28] }) }).addTo(mapa);
+    const m = L.marker(ll, { icon: L.divIcon({ className: "pin-nr", html: "<b>" + (i + 1) + "</b>", iconSize: [26, 26] }) }).addTo(mapa);
     m.on("click", () => wybierz(i));
     m.bindTooltip(b.querySelector(".okolica__nazwa").textContent, { direction: "top", offset: [0, -14] });
     return { ll, m, b };
