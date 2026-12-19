@@ -1021,3 +1021,25 @@ body{font-weight:400;color:#2b332f}
 @media (min-width:901px){.domki>h2,.miejsce>h2,.domki>.sekcja-opis,.miejsce>.sekcja-opis{text-align:center}}
 .przelot .przelot__znak{color:var(--ziel);border-color:var(--ziel);background:#f4f4f0;font-weight:500}
 .przelot .przelot__znak{width:max-content;max-width:100%;align-self:flex-start;font-size:12px}
+/* wstęp: tekst + dwa zdjęcia zamiast samego tekstu */
+.wstep--duo{max-width:1240px;padding:110px 6vw 40px;text-align:left;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:70px;align-items:center}
+.wstep--duo h2{text-align:left;margin:0}
+.wstep__fakty{list-style:none;padding:24px 0 0;margin:30px 0 0;border-top:1px solid var(--linia);display:flex;gap:40px}
+.wstep__fakty li{display:flex;flex-direction:column;font-size:13px;color:#4a524e}
+.wstep__fakty b{font:400 30px/1.2 var(--szeryf);color:var(--ziel)}
+.wstep__foty{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.wstep__foty a{position:relative;display:block;overflow:hidden;color:var(--ziel);text-decoration:none}
+.wstep__foty a:nth-child(2){margin-top:70px}
+.wstep__foty img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:scale .8s}
+.wstep__foty a:hover img{scale:1.04}
+.wstep__foty span{display:block;padding-top:12px;font:400 19px var(--szeryf)}
+.klimat{padding-top:90px}
+.klimat__tekst{margin-bottom:80px}
+@media (max-width:900px){
+  .wstep--duo{grid-template-columns:1fr;gap:34px;padding:70px 5vw 20px}
+  .wstep__fakty{gap:26px}
+  .wstep__fakty b{font-size:24px}
+  .wstep__foty a:nth-child(2){margin-top:40px}
+  .klimat{padding-top:60px}
+}
+.klimat__tekst{max-width:820px}
