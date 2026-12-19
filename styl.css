@@ -1043,3 +1043,34 @@ body{font-weight:400;color:#2b332f}
   .klimat{padding-top:60px}
 }
 .klimat__tekst{max-width:820px}
+
+/* ===== opinie v3: jedna duża opinia naraz ===== */
+.op{background:#f4f1ea;padding:120px 6vw;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:60px;max-width:none}
+.op__lewa{max-width:720px;width:100%;margin-left:max(0px,calc((100vw - 12vw - 1240px)/2))}
+.op__licznik{margin:0 0 50px;font-size:15px;color:#b08a4a}
+.op__licznik em{font-style:normal;color:var(--tekst);margin-left:24px}
+.op__cytaty{display:grid}
+.op__cytat{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .6s,transform .6s,visibility 0s .6s}
+.op__cytat.aktywny{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform .6s}
+.op__cytat blockquote{margin:0;font:400 clamp(24px,2.4vw,34px)/1.35 var(--szeryf);color:var(--ziel)}
+.op__cytat figcaption{display:flex;align-items:center;gap:18px;margin-top:44px;font-size:15px;color:#6c736f}
+.op__cytat figcaption b{display:block;color:var(--tekst);font-weight:500}
+.op__b{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 19px Arial,sans-serif;color:#003b95;flex:none}
+.op__dol{display:flex;align-items:center;gap:60px;margin-top:50px}
+.op__strzalki{display:flex;gap:14px}
+.op__strzalki button{width:52px;height:52px;border-radius:50%;border:1px solid #d3c3a4;background:none;color:var(--ziel);font-size:17px;cursor:pointer;transition:background .25s}
+.op__strzalki button:hover{background:#fff}
+.op__ocena{font-size:14px;color:#4a524e;text-decoration:none}
+.op__ocena b{color:var(--tekst)}
+.op__foty{position:relative;min-height:520px}
+.op__foty img{position:absolute;object-fit:cover;display:block}
+.op__foty img:first-child{right:0;top:0;width:46%;aspect-ratio:3/4}
+.op__foty img:last-child{left:0;bottom:0;width:62%;aspect-ratio:4/5}
+@media (max-width:900px){
+  .op{grid-template-columns:1fr;padding:70px 5vw;gap:40px}
+  .op__lewa{margin:0}
+  .op__licznik{margin-bottom:28px}
+  .op__cytat figcaption{margin-top:28px}
+  .op__dol{flex-direction:column;align-items:flex-start;gap:22px;margin-top:30px}
+  .op__foty{min-height:300px}
+}

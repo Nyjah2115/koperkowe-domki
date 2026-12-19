@@ -396,13 +396,15 @@
     }
   }
 
-  // opinie: strzałki przewijają pasek
-  document.querySelectorAll(".opinie").forEach((sek) => {
-    const lista = sek.querySelector(".opinie__lista"), btn = sek.querySelectorAll("[data-op]");
-    if (!lista || !btn.length) return;
-    const stan = () => { btn[0].disabled = lista.scrollLeft < 5; btn[1].disabled = lista.scrollLeft + lista.clientWidth > lista.scrollWidth - 5; };
-    btn.forEach((b) => b.addEventListener("click", () => { const k = lista.querySelector(".opinia"); lista.scrollBy({ left: +b.dataset.op * (k.offsetWidth + 20), behavior: "smooth" }); }));
-    lista.addEventListener("scroll", stan, { passive: true }); addEventListener("resize", stan); stan();
+  // opinie: jedna na raz, strzałki
+  document.querySelectorAll(".op").forEach((sek) => {
+    const c = [...sek.querySelectorAll(".op__cytat")], nr = sek.querySelector("#op-nr");
+    let i = 0;
+    const pokaz = (n) => { c[i].classList.remove("aktywny"); i = (n + c.length) % c.length; c[i].classList.add("aktywny"); nr.textContent = i + 1; };
+    sek.querySelectorAll("[data-op]").forEach((b) => b.addEventListener("click", () => pokaz(i + +b.dataset.op)));
+    let x0 = null;
+    sek.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    sek.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) pokaz(i + (dx < 0 ? 1 : -1)); x0 = null; });
   });
 
   // filtry na stronie galerii
@@ -469,7 +471,7 @@
     document.documentElement.classList.add("js-anim");
     const grupy = [
       "section h2, .sekcja-opis, .wstep p, .o-domku__tekst, .kontakt__dane, .dojazd__lista, .baner__tresc, .film__tresc, .insta, .filtry",
-      ".karta, .kafel, .mozaika figure, .siatka__foto, .opinie__lista, .opinie__panel, .klimat__kol, .cta-pas__tresc, .kalendarz, .o-domku__film, .drugi__tresc, .kontakt__mapa, .dojazd__foto"
+      ".karta, .kafel, .mozaika figure, .siatka__foto, .op__lewa, .op__foty, .klimat__kol, .cta-pas__tresc, .kalendarz, .o-domku__film, .drugi__tresc, .kontakt__mapa, .dojazd__foto"
     ];
     const el = [...document.querySelectorAll(grupy.join(","))].filter(e => !e.closest(".hero, .przelot, .potw, .lupa"));
     el.forEach(e => {
