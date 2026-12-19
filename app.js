@@ -97,7 +97,7 @@
       zd.appendChild(b);
     });
     const rez = document.getElementById("przelot-rezerwuj");
-    rez.href = document.querySelector('.kalendarz[data-domek="' + (id === "domek2" ? 2 : 1) + '"]') ? "#terminy" : (id === "domek2" ? "domek-drewniany.html#terminy" : "domek-bialy.html#terminy");
+    rez.href = document.querySelector('.kalendarz[data-domek="' + (id === "domek2" ? 2 : 1) + '"]') ? "#terminy" : "rezerwacja.html?domek=" + (id === "domek2" ? 2 : 1);
     rez.onclick = () => {
       zamknij();
       if (!wybor) return;
@@ -377,6 +377,23 @@
     }
   }
 
+  // daty z paska na stronie głównej (rezerwacja.html?domek=1&od=…&do=…)
+  {
+    const q = new URLSearchParams(location.search), od = q.get("od"), dd = q.get("do");
+    if (od && dd && kal.length && /^\d{4}-\d{2}-\d{2}$/.test(od + dd.slice(0, 0)) ) {
+      const a = new Date(od + "T00:00"), z = new Date(dd + "T00:00");
+      if (!isNaN(a) && !isNaN(z) && z > a && a >= dzis) {
+        if (!stan.domek) stan.domek = kal[0].domek;
+        const k = kal.find((x) => x.domek === stan.domek);
+        if (k) k.m = new Date(a.getFullYear(), a.getMonth(), 1);
+        Object.assign(stan, { od: a, do: z });
+        if (wolnyZakres(stan.domek, a, z)) podsumuj();
+        else { stan.do = null; wybor.textContent = NAZWY[stan.domek] + ": część tych dni jest zajęta, wybierz inne w kalendarzu."; }
+        kal.forEach(rysuj); odswiez();
+      }
+    }
+  }
+
   // filtry na stronie galerii
   document.querySelectorAll("[data-filtr]").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-filtr]").forEach((x) => x.classList.toggle("aktywny", x === b));
@@ -396,15 +413,7 @@
   });
   szybka.addEventListener("submit", (e) => {
     e.preventDefault();
-    const domek = +szybka.domek.value;
-    const od = new Date(szybka.od.value + "T00:00"), dok = new Date(szybka.do.value + "T00:00");
-    Object.assign(stan, { domek, od, do: dok });
-    const k = kal.find((x) => x.domek === domek);
-    k.m = new Date(od.getFullYear(), od.getMonth(), 1);
-    if (wolnyZakres(domek, od, dok)) podsumuj();
-    else wybor.textContent = NAZWY[domek] + ": " + fmt(od) + " → " + fmt(dok) + " — część dni jest zajęta, wybierz inne w kalendarzu.";
-    kal.forEach(rysuj);
-    przewin(document.getElementById("terminy"), 0);
+    location.href = "rezerwacja.html?domek=" + szybka.domek.value + "&od=" + szybka.od.value + "&do=" + szybka.do.value;
   });
   }
 
@@ -451,12 +460,6 @@
       "section h2, .sekcja-opis, .wstep p, .o-domku__tekst, .kontakt__dane, .dojazd__lista, .baner__tresc, .film__tresc, .insta, .filtry",
       ".karta, .kafel, .mozaika figure, .siatka__foto, .opinie__lista, .opinie__ocena, .klimat__kol, .cta-pas__tresc, .kalendarz, .o-domku__film, .drugi__tresc, .kontakt__mapa, .dojazd__foto"
     ];
-    // nagłówki: słowa wjeżdżają od dołu
-    document.querySelectorAll("section h2").forEach((h) => {
-      if (h.closest(".hero, .przelot, .potw, .lupa, .rez-strona") || h.children.length) return;
-      h.classList.add("slowa");
-      h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="slowo"><span style="--i:${i}">${w}</span></span>`).join(" ");
-    });
     const el = [...document.querySelectorAll(grupy.join(","))].filter(e => !e.closest(".hero, .przelot, .potw, .lupa"));
     el.forEach(e => {
       e.classList.add("anim");

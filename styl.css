@@ -862,3 +862,8 @@ html.lenis,html.lenis body{height:auto}
   .kalendarz__dni::after{content:"Przesuń palcem, żeby zmienić miesiąc";grid-column:1/-1;text-align:center;font-size:11px;color:#9aa09c;padding-top:8px}
   .tydz{font-size:11px}
 }
+
+/* wyciszone: bez pulsowania i obracania */
+.ng__rezerwuj{animation:none}
+.rez__krok.aktywny span{animation:none;box-shadow:0 0 0 5px rgba(31,59,46,.12)}
+.js-anim .opinie__ocena.anim b{transform:none}
