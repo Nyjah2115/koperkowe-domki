@@ -25,7 +25,9 @@
       const za = hero ? hero.getBoundingClientRect().bottom < 0 : scrollY > 300;
       const stopka = document.querySelector(".cta-pas");
       const przy = stopka && stopka.getBoundingClientRect().top < h;
-      ctaMob.classList.toggle("widac", za && !przy);
+      const t = document.getElementById("terminy"), tr = t && t.getBoundingClientRect();
+      const wTerminach = tr && tr.top < h && tr.bottom > 0;
+      ctaMob.classList.toggle("widac", za && !przy && !wTerminach);
     }
     for (const p of parallax) {
       const r = p.box.getBoundingClientRect();

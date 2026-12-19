@@ -793,3 +793,14 @@ html.lenis,html.lenis body{height:auto}
 .js-anim .opinie__ocena.anim b{transform:scale(.6) rotate(-20deg)}
 .js-anim .opinie__ocena.anim.widac b{transform:none}
 @media (prefers-reduced-motion:reduce){.slowa .slowo > span{transform:none!important}.cta-mob{transition:none}}
+
+/* wybór domku równo z kalendarzem */
+@media (min-width:901px){
+  .kalendarze--wybor{align-items:stretch}
+  .kalendarze--wybor .rez__domki{display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:14px;height:100%;min-height:0;contain:size}
+  .kalendarze--wybor .rez__domki button{min-height:0;overflow:hidden}
+  .kalendarze--wybor .rez__domki-tyt{margin:0;line-height:1}
+  .kalendarze--wybor .rez__domki button{height:100%;align-items:stretch}
+  .kalendarze--wybor .rez__domki img{height:100%;min-height:0}
+  .kalendarze--wybor .rez__domki button > span{align-self:center;padding-right:16px}
+}
