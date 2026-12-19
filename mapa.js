@@ -9,7 +9,7 @@
     maxZoom: 18, className: "kafle-osm",
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(mapa);
-  const dom = L.marker(DOM, { icon: L.divIcon({ className: "pin-dom", html: '<span>Koperkowe Domki</span>', iconSize: [0, 0] }), zIndexOffset: 1000 }).addTo(mapa);
+  const dom = L.marker(DOM, { icon: L.divIcon({ className: "pin-dom", html: '<i></i><span>Koperkowe Domki</span>', iconSize: [0, 0] }), zIndexOffset: 1000 }).addTo(mapa);
   const przyciski = [...document.querySelectorAll("[data-punkt]")];
   const punkty = przyciski.map((b, i) => {
     const ll = [+b.dataset.lat, +b.dataset.lng];
@@ -31,8 +31,9 @@
     b.addEventListener("mouseenter", () => { punkty[i].m.getElement()?.classList.add("hover"); });
     b.addEventListener("mouseleave", () => { punkty[i].m.getElement()?.classList.remove("hover"); });
   });
+  const bliskie = () => mapa.fitBounds(L.latLngBounds([DOM, ...punkty.slice(0, 7).map((p) => p.ll)]).pad(.12));
   const wszystko = () => mapa.fitBounds(L.latLngBounds([DOM, ...punkty.map((p) => p.ll)]).pad(.08));
-  wszystko();
+  bliskie();
   // przycisk „Wszystko”
   const Cala = L.Control.extend({ options: { position: "topright" }, onAdd() {
     const b = L.DomUtil.create("button", "mapa-cala"); b.type = "button"; b.textContent = "Pokaż wszystko";
@@ -41,5 +42,5 @@
   } });
   new Cala().addTo(mapa);
   // mapa dociera do właściwego rozmiaru po pokazaniu sekcji
-  new IntersectionObserver((w, o) => { if (w[0].isIntersecting) { mapa.invalidateSize(); wszystko(); o.disconnect(); } }).observe(el);
+  new IntersectionObserver((w, o) => { if (w[0].isIntersecting) { mapa.invalidateSize(); bliskie(); o.disconnect(); } }).observe(el);
 })();
